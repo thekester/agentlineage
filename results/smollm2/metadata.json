@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "scenarios": 5,
+  "per_family": 1,
+  "seeds": [
+    13,
+    29,
+    47,
+    71,
+    101
+  ],
+  "bootstrap_replicates": 1000,
+  "recovery_latency": 2,
+  "validation": {
+    "false_positive": 0.0,
+    "false_negative": 0.0
+  },
+  "model": {
+    "name": "smollm2:135m",
+    "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+    "options": {
+      "temperature": 0,
+      "seed": 13,
+      "num_predict": 64,
+      "num_ctx": 1024
+    }
+  }
+}
