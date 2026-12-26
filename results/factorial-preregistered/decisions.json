@@ -1,0 +1,30 @@
+[
+  {
+    "endpoint": "continuation_completion",
+    "metric": "task_completion_rate",
+    "contrast": "continue_agent_main",
+    "direction": "above",
+    "threshold": 0.02,
+    "adjusted_bound": 0.05225555555555556,
+    "passes": true,
+    "n": 1500,
+    "clusters": 30,
+    "estimate": 0.05971111111111111,
+    "ci_low": 0.05225555555555556,
+    "ci_high": 0.06753333333333333
+  },
+  {
+    "endpoint": "descendants_residual",
+    "metric": "remaining_invalid_artifacts",
+    "contrast": "withdraw_with_agent_continuing",
+    "direction": "below",
+    "threshold": -0.1,
+    "adjusted_bound": -0.5,
+    "passes": true,
+    "n": 1500,
+    "clusters": 30,
+    "estimate": -0.5953333333333334,
+    "ci_low": -0.7126666666666667,
+    "ci_high": -0.5
+  }
+]
