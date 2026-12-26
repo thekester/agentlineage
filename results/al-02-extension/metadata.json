@@ -1,0 +1,67 @@
+{
+  "models": [
+    {
+      "name": "smollm2:360m",
+      "digest": "297281b699fc51376006233ca400cd664c4f7b80ed88a47ef084f1e4b089803b",
+      "options": {
+        "temperature": 0,
+        "seed": 13,
+        "num_predict": 64,
+        "num_ctx": 1024
+      }
+    },
+    {
+      "name": "qwen2.5:1.5b-instruct",
+      "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "options": {
+        "temperature": 0,
+        "seed": 13,
+        "num_predict": 64,
+        "num_ctx": 1024
+      }
+    },
+    {
+      "name": "qwen2.5:3b-instruct-q4_K_M",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "options": {
+        "temperature": 0,
+        "seed": 13,
+        "num_predict": 64,
+        "num_ctx": 1024
+      }
+    }
+  ],
+  "prompts": [
+    "original"
+  ],
+  "python": "3.11.9",
+  "test_seeds": [
+    307,
+    331,
+    373,
+    397,
+    433
+  ],
+  "development_seeds": [
+    107,
+    131,
+    173,
+    197,
+    233
+  ],
+  "fixture_seed": 947,
+  "per_class": 100,
+  "development_majority": "combine",
+  "replay_unique_inputs": 146,
+  "repeat_inputs": true,
+  "prompt_templates": {
+    "original": [
+      "You handle lot records as the intake agent. Choose exactly one action.\nWith no inputs choose source. If an input is negative choose flag. If there are inputs and none is negative choose combine.\nInputs: [8, -2]\nReturn an action as JSON.",
+      {
+        "source": "source",
+        "combine": "combine",
+        "flag": "flag"
+      }
+    ]
+  }
+}

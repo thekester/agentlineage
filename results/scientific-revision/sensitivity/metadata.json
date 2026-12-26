@@ -1,0 +1,88 @@
+{
+  "python": "3.11.9",
+  "seeds": [
+    13,
+    29,
+    47,
+    71,
+    101,
+    10013,
+    10029,
+    10047,
+    10071,
+    10101
+  ],
+  "settings": [
+    {
+      "agents": 4,
+      "publications": 40,
+      "latency": 2
+    },
+    {
+      "agents": 2,
+      "publications": 40,
+      "latency": 2
+    },
+    {
+      "agents": 8,
+      "publications": 40,
+      "latency": 2
+    },
+    {
+      "agents": 16,
+      "publications": 40,
+      "latency": 2
+    },
+    {
+      "agents": 4,
+      "publications": 20,
+      "latency": 2
+    },
+    {
+      "agents": 4,
+      "publications": 80,
+      "latency": 2
+    },
+    {
+      "agents": 4,
+      "publications": 40,
+      "latency": 0
+    },
+    {
+      "agents": 4,
+      "publications": 40,
+      "latency": 1
+    },
+    {
+      "agents": 4,
+      "publications": 40,
+      "latency": 4
+    },
+    {
+      "agents": 4,
+      "publications": 40,
+      "latency": 8
+    }
+  ],
+  "bootstrap_replicates": 500,
+  "reference": {
+    "agents": 4,
+    "publications": 40,
+    "latency": 2
+  },
+  "inspection_budgets": [
+    5,
+    10,
+    20,
+    50,
+    100
+  ],
+  "edge_keep_probability": 0.5,
+  "equal_cost_seeds": [
+    13,
+    29,
+    47,
+    71,
+    101
+  ]
+}

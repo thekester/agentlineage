@@ -1,0 +1,7 @@
+model,mode,prompt,calls
+smollm2:135m,replay,original,146
+smollm2:135m,replay,linebreaks,146
+smollm2:135m,replay,numbered,146
+smollm2:135m,replay,rules_reversed,146
+smollm2:135m,replay,schema_reversed,146
+smollm2:135m,replay,neutral,146

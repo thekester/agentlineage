@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "agentlineage",
+    "--output",
+    "results/scientific-revision/attribution"
+  ],
+  "wall_seconds": 16.101,
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "exit_code": 0,
+  "output": "Wrote 250 scenarios and 7250 measurements to results\\scientific-revision\\attribution\n"
+}

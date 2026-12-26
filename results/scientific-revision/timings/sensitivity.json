@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "agentlineage.sensitivity",
+    "--output",
+    "results/scientific-revision/sensitivity"
+  ],
+  "wall_seconds": 6.927,
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "exit_code": 0,
+  "output": "Measured 18000 topology and 2400 information-policy cases\nWrote sensitivity and recovery audit to results\\scientific-revision\\sensitivity\n"
+}

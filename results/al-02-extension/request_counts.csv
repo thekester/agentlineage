@@ -1,0 +1,4 @@
+model,mode,prompt,calls
+smollm2:360m,replay,original,300
+qwen2.5:1.5b-instruct,replay,original,300
+qwen2.5:3b-instruct-q4_K_M,replay,original,300

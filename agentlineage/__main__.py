@@ -1,30 +1,15 @@
 import argparse
-import csv
 from dataclasses import asdict
 from functools import partial
-import json
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from platform import python_version
 from urllib.error import URLError
 
+from .artifacts import publish_directory, write_csv, write_json, write_jsonl
 from .benchmark import RECOVERY_LATENCY, compare, measure, run, summarize
 from .model import choose_action, model_details, rollout
 from .monitoring import Validation
 from .scenarios import DEFAULT_SEEDS, generate_scenarios
-
-
-def _csv(path: Path, rows: list[dict]) -> None:
-    fields = list(dict.fromkeys(key for row in rows for key in row))
-    with path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields)
-        writer.writeheader()
-        writer.writerows(rows)
-
-
-def _jsonl(path: Path, rows) -> None:
-    with path.open("w", encoding="utf-8", newline="\n") as handle:
-        for row in rows:
-            handle.write(json.dumps(row, separators=(",", ":")) + "\n")
 
 
 def main() -> None:
@@ -36,6 +21,7 @@ def main() -> None:
     parser.add_argument("--false-positive-rate", type=float, default=0.0, help="validator probability from 0 to 1")
     parser.add_argument("--false-negative-rate", type=float, default=0.0, help="validator probability from 0 to 1")
     parser.add_argument("--model", help="full name of an installed local Ollama model, including its tag")
+    parser.add_argument("--attribution-only", action="store_true", help="run the fixed 20%% periodic attribution comparison only")
     args = parser.parse_args()
     per_family = args.per_family if args.per_family is not None else (1 if args.model else 50)
     if per_family < 1 or args.bootstrap < 1:
@@ -49,6 +35,7 @@ def main() -> None:
 
     scenarios = generate_scenarios(per_family, tuple(args.seeds))
     decisions = []
+    attribution = []
     model = None
     planned_faults = {scenario.id: scenario.faults for scenario in scenarios}
     if args.model:
@@ -62,42 +49,40 @@ def main() -> None:
                 actual, quantities, choices = rollout(scenario, decide)
                 actual_scenarios.append(actual)
                 traces[scenario.id] = quantities
-                measurements.extend(measure(actual, quantities, validation))
+                measurements.extend(measure(actual, quantities, validation, attribution, attribution_only=args.attribution_only))
                 decisions.extend({"scenario_id": scenario.id} | asdict(choice) for choice in choices)
                 print(f"{args.model}: completed {scenario.id}", flush=True)
             scenarios = tuple(actual_scenarios)
         except (URLError, TimeoutError, ValueError) as error:
             parser.exit(1, f"Ollama run failed: {error}\n")
     else:
-        traces, measurements = run(scenarios, validation)
+        traces, measurements = run(scenarios, validation, attribution, attribution_only=args.attribution_only)
     summary = summarize(measurements, args.bootstrap)
     contrasts = compare(measurements, args.bootstrap)
 
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(prefix=".lineage-", dir=args.output.parent) as temporary:
-        stage = Path(temporary) / "run"
-        stage.mkdir()
-        _jsonl(stage / "traces.jsonl", (
+    with publish_directory(args.output) as stage:
+        write_jsonl(stage / "traces.jsonl", (
             {"scenario_id": case.id, "deliverables": sorted(case.plan.deliverables),
              "events": [asdict(event) | {"quantity": traces[case.id][event.step]} for event in case.plan.events]}
             for case in scenarios
         ))
-        _jsonl(stage / "ground_truth.jsonl", (
+        write_jsonl(stage / "ground_truth.jsonl", (
             {"scenario_id": case.id, "family": case.family, "seed": case.seed,
              "faults": case.faults, "injected_faults": planned_faults[case.id],
              "origins": [sorted(sources) for sources in case.origins]}
             for case in scenarios
         ))
-        _csv(stage / "scenario_metrics.csv", [row.row() for row in measurements])
-        _csv(stage / "summary.csv", summary)
-        _csv(stage / "paired_differences.csv", contrasts)
+        write_csv(stage / "scenario_metrics.csv", [row.row() for row in measurements])
+        write_csv(stage / "summary.csv", summary)
+        write_csv(stage / "paired_differences.csv", contrasts)
+        write_csv(stage / "attribution_alerts.csv", attribution)
         if decisions:
-            _jsonl(stage / "decisions.jsonl", decisions)
-        metadata = {"schema_version": 1, "scenarios": len(scenarios), "per_family": per_family,
+            write_jsonl(stage / "decisions.jsonl", decisions)
+        metadata = {"schema_version": 3, "scenarios": len(scenarios), "per_family": per_family,
                     "seeds": args.seeds, "bootstrap_replicates": args.bootstrap,
-                    "recovery_latency": RECOVERY_LATENCY, "validation": asdict(validation), "model": model}
-        (stage / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8", newline="\n")
-        stage.rename(args.output.resolve())
+                    "recovery_latency": RECOVERY_LATENCY, "validation": asdict(validation),
+                    "model": model, "python": python_version(), "attribution_only": args.attribution_only}
+        write_json(stage / "metadata.json", metadata)
 
     print(f"Wrote {len(scenarios)} scenarios and {len(measurements)} measurements to {args.output}")
 

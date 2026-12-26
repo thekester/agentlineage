@@ -1,0 +1,29 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "agentlineage.model_study",
+    "--output",
+    "results/scientific-revision/source-probe",
+    "--fixture",
+    "results/al-02/fixture.jsonl",
+    "--device",
+    "cpu",
+    "--workers",
+    "2",
+    "--models",
+    "smollm2:135m",
+    "--prompts",
+    "original",
+    "linebreaks",
+    "numbered",
+    "rules_reversed",
+    "schema_reversed",
+    "neutral"
+  ],
+  "wall_seconds": 100.924,
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "exit_code": 0,
+  "output": "smollm2:135m original: 146 requests for 300 replay examples\nsmollm2:135m linebreaks: 146 requests for 300 replay examples\nsmollm2:135m numbered: 146 requests for 300 replay examples\nsmollm2:135m rules_reversed: 146 requests for 300 replay examples\nsmollm2:135m schema_reversed: 146 requests for 300 replay examples\nsmollm2:135m neutral: 146 requests for 300 replay examples\n"
+}

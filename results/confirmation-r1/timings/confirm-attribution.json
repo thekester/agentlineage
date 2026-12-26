@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "agentlineage",
+    "--seeds",
+    "503",
+    "547",
+    "593",
+    "641",
+    "691",
+    "--attribution-only",
+    "--bootstrap",
+    "10000",
+    "--output",
+    "results/confirmation-r1/confirm-attribution"
+  ],
+  "wall_seconds": 15.118,
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "exit_code": 0,
+  "output": "Wrote 250 scenarios and 1250 measurements to results\\confirmation-r1\\confirm-attribution\n"
+}

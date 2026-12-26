@@ -32,7 +32,25 @@ class BenchmarkCLITests(unittest.TestCase):
                                 if row["budget_pct"] == "100"))
             self.assertTrue((output / "paired_differences.csv").is_file())
             self.assertTrue((output / "summary.csv").is_file())
+            with (output / "attribution_alerts.csv").open(newline="") as handle:
+                alerts = list(csv.DictReader(handle))
+            self.assertTrue({row["policy"] for row in alerts}.issuperset({"validated", "oracle_observed"}))
+            self.assertTrue(any(row["first_alert"] == "True" for row in alerts))
 
             before = (output / "summary.csv").read_bytes()
             self.assertNotEqual(subprocess.run(command, capture_output=True).returncode, 0)
             self.assertEqual((output / "summary.csv").read_bytes(), before)
+
+    def test_sensitivity_cli_exports_information_and_realized_recovery_cost(self):
+        with TemporaryDirectory() as temporary:
+            output = Path(temporary) / "audit"
+            command = [sys.executable, "-m", "agentlineage.sensitivity", "--output", str(output),
+                       "--replicates", "1", "--bootstrap", "5"]
+            subprocess.run(command, check=True, capture_output=True, text=True)
+            with (output / "information.csv").open(newline="") as handle:
+                information = list(csv.DictReader(handle))
+            self.assertEqual({row["policy"] for row in information}, {"periodic", "graph", "online", "partial"})
+            with (output / "equal_cost.csv").open(newline="") as handle:
+                matched = [row for row in csv.DictReader(handle) if row["mode"] == "matched"]
+            self.assertEqual({row["inspections"] for row in matched}, {"2", "4", "8"})
+            self.assertTrue(all(row["inspections"] == row["planned_inspections"] for row in matched))

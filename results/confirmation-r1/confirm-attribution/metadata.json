@@ -1,0 +1,21 @@
+{
+  "schema_version": 3,
+  "scenarios": 250,
+  "per_family": 50,
+  "seeds": [
+    503,
+    547,
+    593,
+    641,
+    691
+  ],
+  "bootstrap_replicates": 10000,
+  "recovery_latency": 2,
+  "validation": {
+    "false_positive": 0.0,
+    "false_negative": 0.0
+  },
+  "model": null,
+  "python": "3.11.9",
+  "attribution_only": true
+}

@@ -1,0 +1,55 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\figurecaption}[1]{\par\refstepcounter{figure}{\small\textbf{Figure~\thefigure.} #1\par}}
+\hypersetup{pdftitle={AgentLineage: A diagnostic benchmark for provenance-aware fault handling},pdfauthor={Théophile Avenel}}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries AgentLineage\par}
+{\large A diagnostic benchmark for provenance-aware fault handling\par}
+\vspace{4pt}
+Théophile Avenel\par
+{\small December 2026 \enspace | \enspace Exploratory research note\par}
+\end{center}
+\begin{abstract}
+AgentLineage evaluates monitoring and recovery in synthetic workflows with versioned shared artifacts. Across 250 scenarios at a 20\% inspection budget, validated provenance scored 49/98 on the first true alert, identical to the last writer. Every gain emerged on later alerts. Under eight matched inspections and a shared decision delay, targeted recovery preserved 4.9 percentage points more completed work than local stopping while leaving 0.288 fewer invalid artifacts per case. Graph shape and fault placement materially changed inspection recall. The results describe controlled conditions that can be used to design held-out experiments.
+\end{abstract}
+
+\section*{Workload and experiment design}
+Four software agents publish and revise inventory records. The simulator preserves exact version dependencies and records injected fault origins. Inspired by work on version-level origin attribution~\cite{yu2026origin} and agent-and-step annotations~\cite{zhang2025who}, we ask whether provenance tells a monitor more about a detected fault and whether that knowledge preserves valid work. A follow-up audit varies the graph topology, available dependency information and semantic contracts. These variations address verification failures of the sort distinguished in the multi-agent failure taxonomy~\cite{cemri2025mast}.
+
+\section*{An observed origin explains the attribution gain}
+The reference budget produced 163 true alerts across 98 scenarios. A correct origin had already been flagged or was the current alert in 80 cases. Validated provenance recovered all 80. The last writer also recovered 49 of 98 first alerts and recovered 6 of 65 later alerts, versus 31 for validated provenance. Chronological ancestry recovered 28 of 83 alerts whose origins were never inspected. It achieved 39 of 98 on first alerts. Figure~\ref{fig:attr} reports alert-level counts; the original improvement of 9.1 percentage points used equal weighting across contributing scenarios.
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{figures/attribution.pdf}
+\figurecaption{Exact-version attribution by alarm timing and whether an origin was flagged when the monitor emitted the alarm. Samples use the 20\% periodic schedule and the ideal validator.}
+\label{fig:attr}
+\end{center}
+
+\clearpage
+\section*{Recovery at the same actual cost}
+We compare targeted withdrawal with local stopping after an identical number of inspections and a shared decision point. At eight inspections per case, targeted recovery improved completion by 4.9 points (paired 95\% interval 3.7 to 6.4) and reduced remaining invalid artifacts by 0.288 per case (interval 0.180 to 0.432 fewer). With immediate intervention, actual inspection counts differed between policies. The shared barrier trades earlier intervention for equal realized monitoring cost. Measuring utility and faults jointly follows the oversight trade-off considered in AI Control~\cite{greenblatt2024control}.
+
+\begin{center}
+\includegraphics[width=\linewidth]{figures/recovery.pdf}
+\figurecaption{Targeted recovery minus local stop at fixed numbers of executed inspections. Error bars show paired 95\% bootstrap intervals.}
+\end{center}
+
+\section*{Sensitivity to graph and model assumptions}
+Across six topologies with uniformly placed faults, offline fan-out recall averaged 7.7\% at the 20\% budget, compared with 21.6\% for the prefix-only scheduler and 23.2\% for periodic inspection. Offline fan-out access and the streaming heuristic are different policies. Their comparison isolates practical conditions for logging and scheduling, while work such as CASPIAN addresses richer streams~\cite{venkatesh2026caspian}.
+
+The two smallest tested language models scored 34.7\% and 35.3\% on a balanced, fixed-input action fixture. The original prompt elicited no \texttt{source} decisions from SmolLM2 135M. Numbered rules raised its accuracy to 66.7\%. Qwen2.5 3B Q4\_K\_M reached 95.0\% with the original prompt. Repeated inputs and six prompt variants make these descriptive measurements. Field-aware checks recognized stale data, incoherent revisions, and local annotations that the sign-only rule missed.
+
+\textbf{Replication.} The \href{https://github.com/thekester/agentlineage}{project repository} contains the simulator, local replay scripts and a reserved-seed protocol. A reference run uses the standard library with Python 3.11 or newer. Reported audit estimates are exploratory.
+
+\bibliographystyle{abbrv}
+{\small\bibliography{references}}
+\end{document}

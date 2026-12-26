@@ -1,0 +1,7 @@
+model,mode,prompt,calls
+qwen2.5:0.5b-instruct,replay,original,300
+qwen2.5:0.5b-instruct,replay_paired,original,80
+qwen2.5:0.5b-instruct,interactive,original,200
+smollm2:135m,replay,original,300
+smollm2:135m,replay_paired,original,80
+smollm2:135m,interactive,original,200

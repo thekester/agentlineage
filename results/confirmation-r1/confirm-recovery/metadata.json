@@ -1,0 +1,12 @@
+{
+  "python": "3.11.9",
+  "equal_cost_seeds": [
+    503,
+    547,
+    593,
+    641,
+    691
+  ],
+  "matched_recovery_only": true,
+  "planned_inspections": 8
+}

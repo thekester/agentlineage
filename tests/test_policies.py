@@ -1,3 +1,4 @@
+from dataclasses import replace
 import unittest
 
 from agentlineage.monitoring import Observation, attribute, inspect, select_inspections
@@ -19,6 +20,36 @@ QUANTITIES = (2, -1, -1, 7, 2)
 
 
 class PolicyTests(unittest.TestCase):
+    def test_partial_provenance_cannot_withdraw_a_hidden_already_published_descendant(self):
+        hidden_edge = replace(PLAN.events[2], parents=())
+        visible = replace(PLAN, events=PLAN.events[:2] + (hidden_edge,) + PLAN.events[3:])
+        complete = recover(PLAN, QUANTITIES, (1,), "targeted", seed=13, latency=1)
+        partial = recover(PLAN, QUANTITIES, (1,), "targeted", seed=13, latency=1, visible_plan=visible)
+        self.assertEqual(complete.withdrawn, frozenset({1, 2}))
+        self.assertEqual(partial.withdrawn, frozenset({1}))
+        self.assertIn(2, partial.active_steps)
+        self.assertNotIn(2, complete.active_steps)
+        self.assertEqual(complete.inspections, partial.inspections)
+
+    def test_delayed_alert_for_an_old_revision_keeps_the_independent_new_head(self):
+        outcome = recover(PLAN, QUANTITIES, (1,), "targeted", seed=13, latency=3)
+        self.assertEqual(outcome.active_steps, frozenset({0, 3, 4}))
+        self.assertEqual(outcome.withdrawn, frozenset({1, 2}))
+        self.assertEqual(outcome.skipped, frozenset())
+
+    def test_uninspected_fault_never_triggers_a_recovery_action(self):
+        outcome = recover(PLAN, QUANTITIES, (0, 3), "targeted", seed=13, latency=2)
+        self.assertEqual(outcome.inspections, 2)
+        self.assertFalse(outcome.withdrawn)
+        self.assertIn(2, outcome.active_steps)
+
+    def test_equal_cost_barrier_preserves_both_inspections_under_every_policy(self):
+        for policy in ("none", "global", "local", "targeted"):
+            result = recover(PLAN, QUANTITIES, (1, 2), policy, seed=13, latency=1, intervene_at=3)
+            self.assertEqual(result.inspections, 2)
+        immediate = recover(PLAN, QUANTITIES, (1, 2), "global", seed=13)
+        self.assertEqual(immediate.inspections, 1)
+
     def test_attribution_uses_past_validation_to_trace_a_detected_descendant(self):
         observations = inspect(QUANTITIES, (0, 1, 2, 4), seed=13)
         self.assertEqual(observations, (Observation(0, False), Observation(1, True),

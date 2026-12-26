@@ -1,0 +1,13 @@
+model,mode,prompt,calls
+qwen2.5:0.5b-instruct,replay,original,146
+qwen2.5:0.5b-instruct,replay,examples,146
+qwen2.5:0.5b-instruct,replay,numbered,146
+qwen2.5:0.5b-instruct,replay,reversed,146
+qwen2.5:0.5b-instruct,replay,rotated,146
+qwen2.5:0.5b-instruct,replay,neutral,146
+smollm2:135m,replay,original,146
+smollm2:135m,replay,examples,146
+smollm2:135m,replay,numbered,146
+smollm2:135m,replay,reversed,146
+smollm2:135m,replay,rotated,146
+smollm2:135m,replay,neutral,146

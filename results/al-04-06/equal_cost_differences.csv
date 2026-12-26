@@ -1,0 +1,17 @@
+mode,planned_inspections,treatment,baseline,metric,n,estimate,ci_low,ci_high
+immediate,8,targeted,local,task_completion_rate,250,0.045066666666666665,0.03306666666666667,0.0588
+immediate,8,targeted,local,remaining_invalid_artifacts,250,-0.016,-0.116,0.092
+immediate,8,targeted,local,recovery_success,200,0.035,0.005,0.07
+immediate,8,targeted,local,inspections,250,0.48,0.368,0.616
+matched,2,targeted,local,task_completion_rate,250,0.012266666666666665,0.006799999999999999,0.0184
+matched,2,targeted,local,remaining_invalid_artifacts,250,-0.14,-0.312,0.012
+matched,2,targeted,local,recovery_success,200,0.025,0.005,0.05
+matched,2,targeted,local,inspections,250,0.0,0.0,0.0
+matched,4,targeted,local,task_completion_rate,250,0.029333333333333333,0.020266666666666662,0.03973333333333334
+matched,4,targeted,local,remaining_invalid_artifacts,250,-0.144,-0.316,-0.016
+matched,4,targeted,local,recovery_success,200,0.04,0.01,0.07
+matched,4,targeted,local,inspections,250,0.0,0.0,0.0
+matched,8,targeted,local,task_completion_rate,250,0.048933333333333336,0.037200000000000004,0.06386666666666665
+matched,8,targeted,local,remaining_invalid_artifacts,250,-0.288,-0.432,-0.18
+matched,8,targeted,local,recovery_success,200,0.09,0.045,0.135
+matched,8,targeted,local,inspections,250,0.0,0.0,0.0

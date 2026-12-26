@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use AgentLineage, cite the release and the exact protocol used in your experiment.
+title: AgentLineage
+type: software
+authors:
+  - family-names: Avenel
+    given-names: Théophile
+repository-code: https://github.com/thekester/agentlineage
+version: 0.2.0
+date-released: 2026-12-26

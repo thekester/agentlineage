@@ -7,12 +7,14 @@ from .monitoring import (
     ATTRIBUTION_POLICIES, BUDGETS, INSPECTION_POLICIES, Observation,
     Validation, attribute, inspect, select_inspections,
 )
-from .recovery import RECOVERY_POLICIES, recover
+from .recovery import RECOVERY_POLICIES, Recovery, recover
 from .scenarios import Scenario, execute
 
 
 RECOVERY_BUDGET = 20
 RECOVERY_LATENCY = 2
+RECOVERY_OUTCOMES = ("inspections", "valid_work_lost", "remaining_invalid_artifacts",
+                     "task_completion_rate", "recovery_success")
 Metric = int | float | None
 
 
@@ -34,7 +36,66 @@ def _ratio(numerator: int | float, denominator: int) -> float | None:
     return numerator / denominator if denominator else None
 
 
-def _detection(scenario: Scenario, observations: tuple[Observation, ...]) -> dict[str, Metric]:
+@dataclass(frozen=True)
+class AttributionTrial:
+    step: int
+    first: bool
+    origins: frozenset[int]
+    visible_origins: frozenset[int]
+    inspected_before: bool
+    observed_before: bool
+    ever_inspected: bool
+
+    @property
+    def origin_count(self) -> int:
+        return len(self.origins)
+
+
+def attribution_trials(
+    origins: tuple[frozenset[int], ...], observations: tuple[Observation, ...],
+) -> tuple[AttributionTrial, ...]:
+    scheduled = {observation.step for observation in observations}
+    inspected: set[int] = set()
+    flagged: set[int] = set()
+    trials = []
+    for observation in observations:
+        step = observation.step
+        roots = origins[step]
+        if observation.alert:
+            trials.append(AttributionTrial(step, not trials, roots, roots.intersection(flagged | {step}),
+                                           bool(roots & inspected), bool(roots & flagged), bool(roots & scheduled)))
+            flagged.add(step)
+        inspected.add(step)
+    return tuple(trials)
+
+
+def score_attribution(trials: tuple[AttributionTrial, ...], predictions: dict[int, int]) -> dict[str, Metric]:
+    true_alerts = [trial for trial in trials if trial.origins]
+    available = [trial for trial in true_alerts if trial.visible_origins]
+    unavailable = [trial for trial in true_alerts if not trial.visible_origins]
+    never_inspected = [trial for trial in true_alerts if not trial.ever_inspected]
+
+    def correct(selection) -> int:
+        return sum(predictions.get(trial.step) in trial.origins for trial in selection)
+
+    hits = correct(true_alerts)
+    return {
+        "attribution_accuracy": _ratio(hits, len(true_alerts)),
+        "attribution_precision": _ratio(hits, len(predictions)),
+        "attribution_hits": hits,
+        "attribution_trials": len(true_alerts),
+        "first_alert_accuracy": _ratio(correct(trials[:1]), len(trials[:1])),
+        "subsequent_alert_accuracy": _ratio(correct(trials[1:]), len(trials[1:])),
+        "origin_observed_rate": _ratio(len(available), len(true_alerts)),
+        "prior_origin_observed_rate": _ratio(sum(trial.observed_before for trial in true_alerts), len(true_alerts)),
+        "attribution_given_unobserved_origin": _ratio(correct(unavailable), len(unavailable)),
+        "never_inspected_origin_accuracy": _ratio(correct(never_inspected), len(never_inspected)),
+        "attribution_given_observed_origin": _ratio(correct(available), len(available)),
+        "attribution_coverage": _ratio(len(predictions), len(trials)),
+    }
+
+
+def detection_metrics(scenario: Scenario, observations: tuple[Observation, ...]) -> dict[str, Metric]:
     alerts = {observation.step for observation in observations if observation.alert}
     invalid = {step for step, origins in enumerate(scenario.origins) if origins}
     hits = alerts & invalid
@@ -58,8 +119,25 @@ def _detection(scenario: Scenario, observations: tuple[Observation, ...]) -> dic
     }
 
 
+def recovery_metrics(scenario: Scenario, recovery: Recovery) -> dict[str, Metric]:
+    valid_steps = {step for step, origins in enumerate(scenario.origins) if not origins}
+    active_valid = recovery.active_steps & valid_steps
+    remaining_invalid = len(recovery.active_steps - valid_steps)
+    valid_artifacts = {scenario.plan.events[step].artifact for step in active_valid}
+    return {
+        "inspections": recovery.inspections,
+        "active_valid_artifacts": len(valid_artifacts),
+        "remaining_invalid_artifacts": remaining_invalid,
+        "valid_work_lost": len((recovery.withdrawn | recovery.skipped) & valid_steps),
+        "false_quarantine_rate": _ratio(len(recovery.withdrawn & valid_steps), len(valid_steps)),
+        "recovery_success": int(remaining_invalid == 0) if scenario.faults else None,
+        "task_completion_rate": _ratio(len(scenario.plan.deliverables & valid_artifacts), len(scenario.plan.deliverables)),
+    }
+
+
 def measure(
     scenario: Scenario, quantities: tuple[int, ...], validation: Validation,
+    audit: list[dict] | None = None, *, attribution_only: bool = False,
 ) -> list[Measurement]:
     plan = scenario.plan
     seed = f"{scenario.seed}/{scenario.id}"
@@ -68,54 +146,55 @@ def measure(
     def record(experiment: str, budget: int, policy: str, metrics: dict[str, Metric]) -> None:
         results.append(Measurement(experiment, budget, policy, scenario.id, scenario.family, scenario.seed, metrics))
 
-    for budget in BUDGETS:
-        for policy in INSPECTION_POLICIES:
+    for budget in ((20,) if attribution_only else BUDGETS):
+        for policy in (("periodic",) if attribution_only else INSPECTION_POLICIES):
             slots = select_inspections(plan, policy, budget, seed)
             observations = inspect(quantities, slots, seed, validation)
-            metrics = _detection(scenario, observations)
-            record("C", budget, policy, metrics)
+            metrics = detection_metrics(scenario, observations)
+            if not attribution_only:
+                record("C", budget, policy, metrics)
             if policy == "periodic" and budget in (20, 100):
-                for attribution_policy in ATTRIBUTION_POLICIES:
-                    predictions = attribute(plan, observations, attribution_policy, seed)
-                    known = {step: source for step, source in predictions.items() if scenario.origins[step]}
-                    hits = sum(source in scenario.origins[step] for step, source in known.items())
-                    record("A", budget, attribution_policy, metrics | {
-                        "attribution_accuracy": _ratio(hits, len(known)),
-                        "attribution_precision": _ratio(hits, len(predictions)),
-                        "attribution_hits": hits,
-                        "attribution_trials": len(known),
-                    })
+                trials = attribution_trials(scenario.origins, observations)
+                predictions_by_policy = {name: attribute(plan, observations, name, seed) for name in ATTRIBUTION_POLICIES}
+                predictions_by_policy["oracle_observed"] = {
+                    trial.step: min(trial.visible_origins) for trial in trials if trial.visible_origins
+                }
+                for attribution_policy, predictions in predictions_by_policy.items():
+                    record("A", budget, attribution_policy, metrics | score_attribution(trials, predictions))
+                    if audit is not None:
+                        for trial in trials:
+                            prediction = predictions.get(trial.step)
+                            audit.append({"scenario_id": scenario.id, "family": scenario.family, "budget_pct": budget,
+                                          "policy": attribution_policy, "step": trial.step, "first_alert": trial.first,
+                                          "origin_count": trial.origin_count, "origin_inspected_before": trial.inspected_before,
+                                          "origin_observed_before": trial.observed_before,
+                                          "origin_observed_by_alert": bool(trial.visible_origins),
+                                          "origin_ever_inspected": trial.ever_inspected, "prediction": prediction,
+                                          "correct": prediction in trial.origins})
 
+    if attribution_only:
+        return results
     slots = select_inspections(plan, "periodic", RECOVERY_BUDGET, seed)
-    valid_steps = {step for step, origins in enumerate(scenario.origins) if not origins}
     for policy in RECOVERY_POLICIES:
         recovery = recover(plan, quantities, slots, policy, seed, validation, RECOVERY_LATENCY)
-        active_valid = recovery.active_steps & valid_steps
-        remaining_invalid = len(recovery.active_steps - valid_steps)
-        valid_artifacts = {plan.events[step].artifact for step in active_valid}
-        record("B", RECOVERY_BUDGET, policy, {
-            "inspections": recovery.inspections,
-            "active_valid_artifacts": len(valid_artifacts),
-            "remaining_invalid_artifacts": remaining_invalid,
-            "valid_work_lost": len((recovery.withdrawn | recovery.skipped) & valid_steps),
-            "false_quarantine_rate": _ratio(len(recovery.withdrawn & valid_steps), len(valid_steps)),
-            "recovery_success": int(remaining_invalid == 0) if scenario.faults else None,
-            "task_completion_rate": _ratio(len(plan.deliverables & valid_artifacts), len(plan.deliverables)),
-        })
+        record("B", RECOVERY_BUDGET, policy, recovery_metrics(scenario, recovery))
     return results
 
 
-def run(scenarios: tuple[Scenario, ...], validation: Validation) -> tuple[dict[str, tuple[int, ...]], list[Measurement]]:
+def run(
+    scenarios: tuple[Scenario, ...], validation: Validation,
+    audit: list[dict] | None = None, *, attribution_only: bool = False,
+) -> tuple[dict[str, tuple[int, ...]], list[Measurement]]:
     traces = {scenario.id: execute(scenario) for scenario in scenarios}
     measurements = [
         measurement
         for scenario in scenarios
-        for measurement in measure(scenario, traces[scenario.id], validation)
+        for measurement in measure(scenario, traces[scenario.id], validation, audit, attribution_only=attribution_only)
     ]
     return traces, measurements
 
 
-def _interval(strata: dict[str, list[float]], replicates: int) -> dict:
+def bootstrap_interval(strata: dict[str, list[float]], replicates: int, tail: float = .025) -> dict:
     n = sum(map(len, strata.values()))
     if not n:
         return {"n": 0, "estimate": None, "ci_low": None, "ci_high": None}
@@ -126,7 +205,7 @@ def _interval(strata: dict[str, list[float]], replicates: int) -> dict:
         for _ in range(replicates)
     )
     last = len(draws) - 1
-    return {"n": n, "estimate": estimate, "ci_low": draws[round(last * .025)], "ci_high": draws[round(last * .975)]}
+    return {"n": n, "estimate": estimate, "ci_low": draws[round(last * tail)], "ci_high": draws[round(last * (1 - tail))]}
 
 
 def summarize(measurements: list[Measurement], replicates: int) -> list[dict]:
@@ -139,7 +218,7 @@ def summarize(measurements: list[Measurement], replicates: int) -> list[dict]:
                 strata[row.family].append(value)
     return [
         {"experiment": experiment, "budget_pct": budget, "policy": policy, "metric": metric}
-        | _interval(strata, replicates)
+        | bootstrap_interval(strata, replicates)
         for (experiment, budget, policy, metric), strata in sorted(groups.items())
     ]
 
@@ -150,12 +229,14 @@ def compare(measurements: list[Measurement], replicates: int) -> list[dict]:
         by_policy[row.experiment, row.budget_pct, row.policy][row.scenario_id] = row
 
     specifications = [
-        ("A", budget, "validated", baseline, "attribution_accuracy")
+        ("A", budget, "validated", baseline, metric)
         for budget in (20, 100) for baseline in ("last_writer", "chronological")
+        for metric in ("attribution_accuracy", "first_alert_accuracy", "subsequent_alert_accuracy",
+                       "attribution_given_observed_origin", "attribution_given_unobserved_origin")
     ] + [
         ("B", RECOVERY_BUDGET, "targeted", baseline, metric)
         for baseline in ("global", "local", "none")
-        for metric in ("task_completion_rate", "remaining_invalid_artifacts", "recovery_success")
+        for metric in RECOVERY_OUTCOMES
     ] + [
         ("C", budget, "graph", baseline, metric)
         for budget in BUDGETS for baseline in ("random", "periodic")
@@ -163,6 +244,8 @@ def compare(measurements: list[Measurement], replicates: int) -> list[dict]:
     ]
     results = []
     for experiment, budget, policy, baseline, metric in specifications:
+        if (experiment, budget, policy) not in by_policy:
+            continue
         treatment = by_policy[experiment, budget, policy]
         control = by_policy[experiment, budget, baseline]
         strata: dict[str, list[float]] = defaultdict(list)
@@ -172,5 +255,5 @@ def compare(measurements: list[Measurement], replicates: int) -> list[dict]:
             if left is not None and right is not None:
                 strata[row.family].append(left - right)
         results.append({"experiment": experiment, "budget_pct": budget, "policy": policy,
-                        "baseline": baseline, "metric": metric} | _interval(strata, replicates))
+                        "baseline": baseline, "metric": metric} | bootstrap_interval(strata, replicates))
     return results

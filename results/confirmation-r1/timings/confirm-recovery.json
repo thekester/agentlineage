@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "agentlineage.sensitivity",
+    "--seeds",
+    "503",
+    "547",
+    "593",
+    "641",
+    "691",
+    "--matched-recovery-only",
+    "--output",
+    "results/confirmation-r1/confirm-recovery"
+  ],
+  "wall_seconds": 0.268,
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "exit_code": 0,
+  "output": "Wrote 500 fixed-cost recovery measurements to results\\confirmation-r1\\confirm-recovery\n"
+}

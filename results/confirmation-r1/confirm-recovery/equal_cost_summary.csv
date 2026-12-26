@@ -1,0 +1,11 @@
+mode,planned_inspections,policy,metric,n,estimate
+matched,8,local,inspections,250,8
+matched,8,local,valid_work_lost,250,2.676
+matched,8,local,remaining_invalid_artifacts,250,1.852
+matched,8,local,task_completion_rate,250,0.8569333333333333
+matched,8,local,recovery_success,200,0.235
+matched,8,targeted,inspections,250,8
+matched,8,targeted,valid_work_lost,250,0
+matched,8,targeted,remaining_invalid_artifacts,250,1.44
+matched,8,targeted,task_completion_rate,250,0.9233333333333333
+matched,8,targeted,recovery_success,200,0.35

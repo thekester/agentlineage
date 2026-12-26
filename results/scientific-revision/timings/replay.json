@@ -1,0 +1,22 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "agentlineage.model_study",
+    "--output",
+    "results/scientific-revision/replay",
+    "--fixture",
+    "results/al-02/fixture.jsonl",
+    "--device",
+    "cpu",
+    "--workers",
+    "2",
+    "--repeat-inputs",
+    "--interactive"
+  ],
+  "wall_seconds": 188.142,
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "exit_code": 0,
+  "output": "qwen2.5:0.5b-instruct original: 300 requests for 300 replay examples\nqwen2.5:0.5b-instruct original: 200 interactive requests\nsmollm2:135m original: 300 requests for 300 replay examples\nsmollm2:135m original: 200 interactive requests\n"
+}

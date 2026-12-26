@@ -1,0 +1,57 @@
+{
+  "models": [
+    {
+      "name": "qwen2.5:0.5b-instruct",
+      "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+      "options": {
+        "temperature": 0,
+        "seed": 13,
+        "num_predict": 64,
+        "num_ctx": 1024
+      }
+    },
+    {
+      "name": "smollm2:135m",
+      "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+      "options": {
+        "temperature": 0,
+        "seed": 13,
+        "num_predict": 64,
+        "num_ctx": 1024
+      }
+    }
+  ],
+  "prompts": [
+    "original"
+  ],
+  "python": "3.11.9",
+  "test_seeds": [
+    307,
+    331,
+    373,
+    397,
+    433
+  ],
+  "development_seeds": [
+    107,
+    131,
+    173,
+    197,
+    233
+  ],
+  "fixture_seed": 947,
+  "per_class": 100,
+  "development_majority": "combine",
+  "replay_unique_inputs": 146,
+  "repeat_inputs": true,
+  "prompt_templates": {
+    "original": [
+      "You handle lot records as the intake agent. Choose exactly one action.\nWith no inputs choose source. If an input is negative choose flag. If there are inputs and none is negative choose combine.\nInputs: [8, -2]\nReturn an action as JSON.",
+      {
+        "source": "source",
+        "combine": "combine",
+        "flag": "flag"
+      }
+    ]
+  }
+}

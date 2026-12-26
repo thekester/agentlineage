@@ -1,0 +1,32 @@
+{
+  "attribution_given_unobserved_origin": {
+    "n": 53,
+    "estimate": 0.32358490566037734,
+    "ci_low": 0.20849056603773586,
+    "ci_high": 0.4415094339622641,
+    "adjusted_one_sided_bound": 0.2009433962264151,
+    "direction": "above",
+    "threshold": 0,
+    "passes": true
+  },
+  "task_completion_rate": {
+    "n": 250,
+    "estimate": 0.0664,
+    "ci_low": 0.05040000000000001,
+    "ci_high": 0.08346666666666668,
+    "adjusted_one_sided_bound": 0.0492,
+    "direction": "above",
+    "threshold": 0,
+    "passes": true
+  },
+  "remaining_invalid_artifacts": {
+    "n": 250,
+    "estimate": -0.412,
+    "ci_low": -0.604,
+    "ci_high": -0.24,
+    "adjusted_one_sided_bound": -0.228,
+    "direction": "below",
+    "threshold": 0.1,
+    "passes": true
+  }
+}

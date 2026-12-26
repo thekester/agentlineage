@@ -1,6 +1,6 @@
 # AgentLineage pilot results
 
-The reference and sensitivity runs each evaluated 250 scenarios across five families and five seeds. Every scenario contains 40 scheduled publications. Each run produced 6,750 policy-by-scenario measurements. All four core files containing the traces, metrics and comparisons matched byte for byte when regenerated.
+The reference and sensitivity runs each evaluated 250 scenarios across five families and five seeds. Every scenario contains 40 scheduled publications. Each original run produced 6,750 policy-by-scenario measurements. Four core files matched byte for byte when regenerated on the original Python 3.11.9 environment. An independent Python 3.12.16 audit found a maximum absolute difference of 2.22 × 10⁻¹⁶ in the two numeric CSVs it compared. The [follow-up audit](AUDIT.md) adds an observed-origin oracle and breaks out first versus later alerts.
 
 ## A. Origin attribution
 

@@ -1,0 +1,134 @@
+{
+  "baseline": "d7f4d65209ddf0943db76c887951a218cfb714de",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "runs": {
+    "reference": {
+      "command": [
+        "python",
+        "-m",
+        "agentlineage",
+        "--output",
+        "reproduction/reference"
+      ],
+      "wall_seconds": 5.8,
+      "stdout": "Wrote 250 scenarios and 6750 measurements to reproduction\\reference\n",
+      "stderr": "",
+      "exit_code": 0,
+      "files": {
+        "ground_truth.jsonl": {
+          "byte_equal": true,
+          "reference_sha256": "859a0664089e5ec46eacca2bb20a494953b72d0bdcb280a7fbe630f7ccdad735",
+          "regenerated_sha256": "859a0664089e5ec46eacca2bb20a494953b72d0bdcb280a7fbe630f7ccdad735"
+        },
+        "metadata.json": {
+          "byte_equal": true,
+          "reference_sha256": "467ee9b259d217405ff9103109f27b7724deb520e7dbde4d9150936d21430d4d",
+          "regenerated_sha256": "467ee9b259d217405ff9103109f27b7724deb520e7dbde4d9150936d21430d4d"
+        },
+        "paired_differences.csv": {
+          "byte_equal": true,
+          "reference_sha256": "a5a4ddb85a4d3b8b4ea905661925d04108816395eac83ccf8299a4401910a5a0",
+          "regenerated_sha256": "a5a4ddb85a4d3b8b4ea905661925d04108816395eac83ccf8299a4401910a5a0",
+          "rows": 33,
+          "same_structure": true,
+          "max_absolute_numeric_delta": 0.0
+        },
+        "scenario_metrics.csv": {
+          "byte_equal": true,
+          "reference_sha256": "b90a6c1f27437045ba7204a93a3ddd07bbcb2c417642d2fe9df3da409187bce7",
+          "regenerated_sha256": "b90a6c1f27437045ba7204a93a3ddd07bbcb2c417642d2fe9df3da409187bce7",
+          "rows": 6750,
+          "same_structure": true,
+          "max_absolute_numeric_delta": 0.0
+        },
+        "summary.csv": {
+          "byte_equal": true,
+          "reference_sha256": "c35950e84872a652b8a258b06845b52aeb99571bbcac656ac0fe5d89b2a251ed",
+          "regenerated_sha256": "c35950e84872a652b8a258b06845b52aeb99571bbcac656ac0fe5d89b2a251ed",
+          "rows": 313,
+          "same_structure": true,
+          "max_absolute_numeric_delta": 0.0
+        },
+        "traces.jsonl": {
+          "byte_equal": true,
+          "reference_sha256": "efc4db30608b286e1f2637c80d2fc3ddddf5f9d69ecff16814ca293a811de12a",
+          "regenerated_sha256": "efc4db30608b286e1f2637c80d2fc3ddddf5f9d69ecff16814ca293a811de12a"
+        }
+      }
+    },
+    "noisy": {
+      "command": [
+        "python",
+        "-m",
+        "agentlineage",
+        "--output",
+        "reproduction/noisy",
+        "--false-positive-rate",
+        "0.02",
+        "--false-negative-rate",
+        "0.10"
+      ],
+      "wall_seconds": 6.1,
+      "stdout": "Wrote 250 scenarios and 6750 measurements to reproduction\\noisy\n",
+      "stderr": "",
+      "exit_code": 0,
+      "files": {
+        "ground_truth.jsonl": {
+          "byte_equal": true,
+          "reference_sha256": "859a0664089e5ec46eacca2bb20a494953b72d0bdcb280a7fbe630f7ccdad735",
+          "regenerated_sha256": "859a0664089e5ec46eacca2bb20a494953b72d0bdcb280a7fbe630f7ccdad735"
+        },
+        "metadata.json": {
+          "byte_equal": true,
+          "reference_sha256": "0c2769029f0abbbc57abfdba28ef369ac4d02064b889698ca15ab3d839f50bcc",
+          "regenerated_sha256": "0c2769029f0abbbc57abfdba28ef369ac4d02064b889698ca15ab3d839f50bcc"
+        },
+        "paired_differences.csv": {
+          "byte_equal": true,
+          "reference_sha256": "eabf5152e0826d2fbc035434ed224fba0b92dc8e9e26adc9c498468b71481046",
+          "regenerated_sha256": "eabf5152e0826d2fbc035434ed224fba0b92dc8e9e26adc9c498468b71481046",
+          "rows": 33,
+          "same_structure": true,
+          "max_absolute_numeric_delta": 0.0
+        },
+        "scenario_metrics.csv": {
+          "byte_equal": true,
+          "reference_sha256": "4db2f7e522f3b62a84a261cb2f7e115f0fd1a453f3d741bd6506e242f0855c75",
+          "regenerated_sha256": "4db2f7e522f3b62a84a261cb2f7e115f0fd1a453f3d741bd6506e242f0855c75",
+          "rows": 6750,
+          "same_structure": true,
+          "max_absolute_numeric_delta": 0.0
+        },
+        "summary.csv": {
+          "byte_equal": true,
+          "reference_sha256": "3e995c093b8d4000341240fdb96781c519ea540ca426b1cb46b639d3cf294b1b",
+          "regenerated_sha256": "3e995c093b8d4000341240fdb96781c519ea540ca426b1cb46b639d3cf294b1b",
+          "rows": 313,
+          "same_structure": true,
+          "max_absolute_numeric_delta": 0.0
+        },
+        "traces.jsonl": {
+          "byte_equal": true,
+          "reference_sha256": "efc4db30608b286e1f2637c80d2fc3ddddf5f9d69ecff16814ca293a811de12a",
+          "regenerated_sha256": "efc4db30608b286e1f2637c80d2fc3ddddf5f9d69ecff16814ca293a811de12a"
+        }
+      }
+    }
+  },
+  "tests": {
+    "command": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "wall_seconds": 0.787,
+    "stdout": "",
+    "stderr": "test_benchmark_writes_a_replayable_suite_and_all_three_comparisons (test_cli.BenchmarkCLITests.test_benchmark_writes_a_replayable_suite_and_all_three_comparisons) ... ok\ntest_format_failures_and_model_faults_have_separate_accounting (test_model.ModelTests.test_format_failures_and_model_faults_have_separate_accounting) ... ok\ntest_attribution_uses_past_validation_to_trace_a_detected_descendant (test_policies.PolicyTests.test_attribution_uses_past_validation_to_trace_a_detected_descendant) ... ok\ntest_every_policy_uses_the_same_rounded_budget (test_policies.PolicyTests.test_every_policy_uses_the_same_rounded_budget) ... ok\ntest_targeted_recovery_keeps_a_clean_revision_after_the_first_alert (test_policies.PolicyTests.test_targeted_recovery_keeps_a_clean_revision_after_the_first_alert) ... ok\ntest_targeted_recovery_withdraws_previously_published_descendants (test_policies.PolicyTests.test_targeted_recovery_withdraws_previously_published_descendants) ... ok\ntest_seeded_suite_contains_five_distinct_fault_patterns (test_scenarios.ScenarioTests.test_seeded_suite_contains_five_distinct_fault_patterns) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.448s\n\nOK\n",
+    "exit_code": 0
+  }
+}

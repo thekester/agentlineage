@@ -1,0 +1,11 @@
+experiment,budget_pct,policy,baseline,metric,n,estimate,ci_low,ci_high
+A,20,validated,last_writer,attribution_accuracy,97,0.047250859106529215,0.018900343642611686,0.08075601374570447
+A,20,validated,last_writer,first_alert_accuracy,97,0.0,0.0,0.0
+A,20,validated,last_writer,subsequent_alert_accuracy,34,0.23529411764705882,0.08823529411764706,0.38235294117647056
+A,20,validated,last_writer,attribution_given_observed_origin,47,0.09751773049645392,0.0425531914893617,0.1595744680851064
+A,20,validated,last_writer,attribution_given_unobserved_origin,53,0.0,0.0,0.0
+A,20,validated,chronological,attribution_accuracy,97,0.12302405498281788,-0.0006872852233676952,0.24673539518900345
+A,20,validated,chronological,first_alert_accuracy,97,0.1134020618556701,-0.010309278350515464,0.23711340206185566
+A,20,validated,chronological,subsequent_alert_accuracy,34,-0.051470588235294115,-0.2696078431372549,0.16666666666666666
+A,20,validated,chronological,attribution_given_observed_origin,47,0.6453900709219859,0.5141843971631206,0.7730496453900709
+A,20,validated,chronological,attribution_given_unobserved_origin,53,-0.32358490566037734,-0.4415094339622641,-0.20849056603773586
