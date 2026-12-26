@@ -1,0 +1,5 @@
+model,environment,tasks,rollout_stage_two_attempted,stage_two_prompt_changed,replay_stage_two_action_matches,rollout_stage_two_action_matches,replay_stage_two_exact_outputs,rollout_workflow_passes
+qwen2.5:0.5b-instruct,software,2,2,2,1,1,1,0
+qwen2.5:0.5b-instruct,csv,2,2,2,0,0,0,0
+qwen2.5:1.5b-instruct,software,2,2,1,2,2,2,1
+qwen2.5:1.5b-instruct,csv,2,2,1,1,1,1,1

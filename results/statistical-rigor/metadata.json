@@ -1,0 +1,9 @@
+{
+  "classification": "retrospective_resampling_sensitivity",
+  "bootstrap_replicates": 10000,
+  "inputs": [
+    "results\\confirmation-r1\\confirm-attribution\\scenario_metrics.csv",
+    "results\\confirmation-r1\\confirm-recovery\\equal_cost.csv",
+    "results\\factorial-recovery\\scenarios.csv"
+  ]
+}

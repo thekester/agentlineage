@@ -1,0 +1,9 @@
+model,environment,task,replay_first,rollout_stage_two_attempted,stage_one_action_same,stage_two_prompt_matches,rollout_stage_two_action_match,replay_stage_two_action_match,replay_stage_two_exact_output,rollout_stage_two_on_reference_rescore,rollout_workflow_pass
+qwen2.5:0.5b-instruct,software,software-01,True,True,True,False,False,False,False,0,0
+qwen2.5:0.5b-instruct,software,software-02,False,True,False,False,True,True,True,1,0
+qwen2.5:0.5b-instruct,csv,csv-01,True,True,True,False,False,False,False,0,0
+qwen2.5:0.5b-instruct,csv,csv-02,False,True,True,False,False,False,False,0,0
+qwen2.5:1.5b-instruct,software,software-01,True,True,True,True,True,True,True,1,1
+qwen2.5:1.5b-instruct,software,software-02,False,True,True,False,True,True,True,1,0
+qwen2.5:1.5b-instruct,csv,csv-01,True,True,True,False,True,True,True,1,1
+qwen2.5:1.5b-instruct,csv,csv-02,False,True,True,True,False,False,False,0,0

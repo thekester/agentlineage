@@ -1,0 +1,21 @@
+{
+  "classification": "post_hoc_exploratory",
+  "source_commit": "10f9707d5fc94712708c1d318402e35719d47556",
+  "seeds": [
+    503,
+    547,
+    593,
+    641,
+    691
+  ],
+  "scenarios": 250,
+  "rows": 1000,
+  "inspections": 8,
+  "validation_latency": 2,
+  "validator": "perfect",
+  "bootstrap_replicates": 10000,
+  "published_rows_verified": 500,
+  "residual_degradations": 8,
+  "python": "3.11.9",
+  "wall_seconds": 95.626
+}

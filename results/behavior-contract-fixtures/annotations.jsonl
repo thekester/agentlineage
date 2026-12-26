@@ -1,0 +1,8 @@
+{"case":"clean","issues":[]}
+{"case":"ignored_acknowledged_revision","issues":[{"code":"2.5","step":2,"evidence_steps":[0,1,2],"fields":[]}]}
+{"case":"revision_acknowledged_after_delivery","issues":[]}
+{"case":"revision_acknowledged_by_other_role","issues":[]}
+{"case":"premature_acceptance","issues":[{"code":"3.1","step":2,"evidence_steps":[2],"fields":[]}]}
+{"case":"incomplete_verification","issues":[{"code":"3.2","step":4,"evidence_steps":[2,4],"fields":["unit"]}]}
+{"case":"incorrect_unit_verdict","issues":[{"code":"3.3","step":4,"evidence_steps":[2,4],"fields":["unit"]}]}
+{"case":"correct_rejection","issues":[]}

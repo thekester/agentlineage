@@ -1,0 +1,26 @@
+{
+  "classification": "post_hoc_exploratory",
+  "seeds": [
+    503,
+    547,
+    593,
+    641,
+    691
+  ],
+  "development_seeds": [
+    13,
+    29,
+    47,
+    71,
+    101
+  ],
+  "time_prior_age": 11,
+  "time_prior_training_alerts": 83,
+  "budget_percent": 20,
+  "validator": "perfect",
+  "bootstrap_replicates": 10000,
+  "bootstrap_unit": "seed",
+  "multiplicity": "Bonferroni within endpoint",
+  "python": "3.11.9",
+  "wall_seconds": 1.061
+}

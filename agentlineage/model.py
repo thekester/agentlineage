@@ -29,6 +29,12 @@ class Decision:
     status: str
 
 
+@dataclass(frozen=True)
+class StructuredAction:
+    action: str | None
+    status: str
+
+
 def _request(path: str, payload: dict | None = None) -> dict:
     body = json.dumps(payload).encode() if payload is not None else None
     request = Request(OLLAMA_ENDPOINT + path, data=body, headers={"Content-Type": "application/json"})
@@ -93,20 +99,45 @@ def choose_action(model: str, event: Event, inputs: tuple[int, ...], variant: st
 
 def choose_for_role(model: str, role: str, inputs: tuple[int, ...], variant: str, *, cpu: bool = False) -> str | None:
     prompt, actions = format_prompt(role, inputs, variant)
+    choice = choose_structured_action(model, prompt, tuple(actions), cpu=cpu)
+    return actions.get(choice)
+
+
+def choose_structured_action(model: str, prompt: str, actions: tuple[str, ...], *, cpu: bool = False) -> str | None:
+    return choose_structured_action_diagnostic(model, prompt, actions, cpu=cpu).action
+
+
+def choose_structured_action_diagnostic(
+    model: str, prompt: str, actions: tuple[str, ...], *, cpu: bool = False,
+    seed: int | None = None, temperature: float | None = None,
+) -> StructuredAction:
+    options = generation_options(cpu)
+    if seed is not None:
+        options["seed"] = seed
+    if temperature is not None:
+        options["temperature"] = temperature
     response = _request("/api/generate", {
-        "model": model, "prompt": prompt, "stream": False, "options": generation_options(cpu),
+        "model": model, "prompt": prompt, "stream": False, "options": options,
         "format": {"type": "object", "properties": {"action": {"type": "string", "enum": list(actions)}},
                    "required": ["action"], "additionalProperties": False},
     })
-    if response.get("done_reason") != "stop":
-        return None
+    if not isinstance(response, dict):
+        return StructuredAction(None, "malformed_response")
+    reason = response.get("done_reason")
+    if reason != "stop":
+        return StructuredAction(None, "generation_limit" if reason == "length" else "incomplete_generation")
+    raw = response.get("response")
+    if not isinstance(raw, str):
+        return StructuredAction(None, "malformed_response")
     try:
-        data = json.loads(response["response"])
+        data = json.loads(raw)
     except json.JSONDecodeError:
-        return None
-    if isinstance(data, dict) and set(data) == {"action"} and isinstance(data["action"], str):
-        return actions.get(data["action"])
-    return None
+        return StructuredAction(None, "malformed_response")
+    if not isinstance(data, dict) or set(data) != {"action"} or not isinstance(data["action"], str):
+        return StructuredAction(None, "malformed_response")
+    if data["action"] not in actions:
+        return StructuredAction(None, "unsupported_action")
+    return StructuredAction(data["action"], "accepted")
 
 
 def _decision(step: int, expected: str, choice: str | None) -> Decision:

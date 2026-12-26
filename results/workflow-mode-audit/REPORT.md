@@ -1,0 +1,9 @@
+# Frozen workflow replay versus interactive rollout
+
+Two local Qwen2.5 builds evaluated the same four previously examined tasks. Each build made separate decisions on both frozen stages and executed the same tasks interactively. The CPU run covered **eight model-task pairs** and **32 actual model requests**, 16 per mode. It used temperature zero and seed 13 and took 42.589 seconds on Python 3.11.9. [Protocol](../../docs/workflow-oracle-and-replay.md#paired-replay-and-interactive-rollout) · [Runtime and fixture hash](metadata.json)
+
+Six of eight interactive second-stage prompts differed from their frozen counterparts. The second-stage action agreed with the requested action in four of eight cases in each mode, with the same four successful choices. All four corresponding isolated replay decisions also generated the exact final value from the reference intermediate. Two complete interactive workflows reached their required final output. Frozen second-stage scoring and end-to-end workflow success therefore have different observed counts in this panel and answer different questions.
+
+In seven of eight cases the first-stage model action matched across modes. In one case the same local build chose `scale` on the frozen request and `invert` on the identical interactive request, with the same documented sampling settings. The paired results are descriptive. A comparison attributing differences in downstream behavior to the second-stage observation alone would need to control the shared first-stage response explicitly.
+
+[Common replay inputs](replay_inputs.jsonl) · [Separate task targets](task_targets.jsonl) · [Interactive prompts](rollout_inputs.jsonl) · [Paired cases](paired_tasks.csv) · [Replay decisions](replay_decisions.jsonl) · [Interactive decisions](rollout_decisions.jsonl) · [Counts by model and environment](metrics.csv)

@@ -108,6 +108,13 @@ def inspect_online(
     return tuple(observations)
 
 
+def periodic_slots(publications: int, inspections: int, seed: str | int) -> tuple[int, ...]:
+    if not 0 <= inspections <= publications:
+        raise ValueError("inspection count must fit within the publication horizon")
+    phase = Random(f"schedule/{seed}").random()
+    return tuple(int((index + phase) * publications / inspections) for index in range(inspections))
+
+
 def select_inspections(plan: Plan, policy: str, budget: int, seed: str | int) -> tuple[int, ...]:
     if not 0 <= budget <= 100:
         raise ValueError("inspection budget must be between 0 and 100 percent")
@@ -124,8 +131,7 @@ def select_inspections(plan: Plan, policy: str, budget: int, seed: str | int) ->
     if policy == "random":
         return tuple(sorted(rng.sample(steps, count)))
     if policy == "periodic":
-        phase = rng.random()
-        return tuple(int((index + phase) * len(steps) / count) for index in range(count))
+        return periodic_slots(len(steps), count, seed)
     if policy == "graph":
         downstream_counts = [0] * len(steps)
         for ancestors in plan.ancestors():
@@ -143,8 +149,8 @@ def inspect(
     return tuple(Observation(step, validation.check(quantities[step], step, seed)) for step in steps)
 
 
-def _validated_origin(plan: Plan, step: int, evidence: dict[int, bool]) -> int:
-    pending = list(plan.events[step].parents)
+def validated_origin(dependencies: tuple[tuple[int, ...], ...], step: int, evidence: dict[int, bool]) -> int:
+    pending = list(dependencies[step])
     visited = set()
     origin = step
     while pending:
@@ -154,7 +160,7 @@ def _validated_origin(plan: Plan, step: int, evidence: dict[int, bool]) -> int:
         visited.add(ancestor)
         if evidence.get(ancestor) is True:
             origin = min(origin, ancestor)
-        pending.extend(plan.events[ancestor].parents)
+        pending.extend(dependencies[ancestor])
     return origin
 
 
@@ -164,6 +170,7 @@ def attribute(
     if policy not in ATTRIBUTION_POLICIES:
         raise ValueError(f"unknown attribution policy {policy!r}")
     ancestors = plan.ancestors() if policy == "chronological" else ()
+    dependencies = tuple(event.parents for event in plan.events) if policy == "validated" else ()
     rng = Random(f"attribution/{seed}")
     predictions: dict[int, int] = {}
     evidence: dict[int, bool] = {}
@@ -179,6 +186,6 @@ def attribute(
         elif policy == "chronological":
             origin = min(ancestors[step], default=step)
         else:
-            origin = _validated_origin(plan, step, evidence)
+            origin = validated_origin(dependencies, step, evidence)
         predictions[step] = origin
     return predictions

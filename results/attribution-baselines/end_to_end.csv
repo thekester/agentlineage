@@ -1,0 +1,11 @@
+policy,faulty_scenarios,injected_origins,origins_ever_detected,scenarios_without_alert,correct_origins,origin_end_to_end_rate,scenarios_with_any_correct_origin,any_origin_scenario_rate,all_origins_scenario_rate
+last_writer,200,250,104,103,48,0.192,47,0.235,0.15
+validated,200,250,104,103,48,0.192,47,0.235,0.15
+random_ancestor,200,250,104,103,42,0.168,40,0.2,0.13
+earliest_ancestor,200,250,104,103,38,0.152,37,0.185,0.115
+latest_ancestor,200,250,104,103,42,0.168,40,0.2,0.135
+highest_out_degree,200,250,104,103,42,0.168,41,0.205,0.125
+highest_centrality,200,250,104,103,53,0.212,50,0.25,0.17
+time_only,200,250,104,103,11,0.044,11,0.055,0.035
+graph_only,200,250,104,103,37,0.148,36,0.18,0.11
+truth_oracle,200,250,104,103,104,0.416,97,0.485,0.35

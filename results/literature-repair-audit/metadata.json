@@ -1,0 +1,19 @@
+{
+  "classification": "post_hoc_exploratory",
+  "seeds": [
+    503,
+    547,
+    593,
+    641,
+    691
+  ],
+  "cases": 250,
+  "budget_percent": 20,
+  "validator": "perfect",
+  "time_prior_age": 11,
+  "time_prior_training_alerts": 83,
+  "bootstrap_replicates": 10000,
+  "bootstrap_unit": "seed",
+  "python": "3.11.9",
+  "wall_seconds": 2.489
+}

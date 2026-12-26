@@ -8,8 +8,8 @@ from statistics import mean
 from .artifacts import publish_directory, write_csv, write_json, write_jsonl
 from .benchmark import RECOVERY_BUDGET, RECOVERY_LATENCY, RECOVERY_OUTCOMES, bootstrap_interval, detection_metrics, recovery_metrics
 from .monitoring import BUDGETS, INSPECTION_POLICIES, OnlineInspector, inspect, inspect_online, partial_plan, select_inspections
-from .recovery import RECOVERY_POLICIES, recover
-from .scenarios import DEFAULT_SEEDS, Plan, execute, generate_scenarios
+from .recovery import RECOVERY_POLICIES, matched_inspections, recover
+from .scenarios import DEFAULT_SEEDS, execute, generate_scenarios
 from .workloads import SEMANTIC_KINDS, TOPOLOGIES, make_plan, placement_pair, semantic_trace
 
 
@@ -109,13 +109,11 @@ def equal_cost_runs(seeds: tuple[int, ...] = DEFAULT_SEEDS, *, matched_only: boo
     rows = []
     for case in generate_scenarios(seeds=seeds):
         plan = case.plan
-        prefix = Plan(plan.events[:len(plan.events) // 2], plan.deliverables)
         quantities = execute(case)
         key = f"{case.seed}/{case.id}"
         for target in ((8,) if matched_only else (0, 2, 4, 8)):
             if target:
-                schedule = select_inspections(prefix, "periodic", 100 * target // len(prefix.events), key)
-                barrier = len(prefix.events) - 1 + RECOVERY_LATENCY
+                schedule, barrier = matched_inspections(len(plan.events), target, RECOVERY_LATENCY, key)
                 mode = "matched"
             else:
                 schedule = select_inspections(plan, "periodic", RECOVERY_BUDGET, key)

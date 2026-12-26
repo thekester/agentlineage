@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.3.0 — 2026-12-27
+
+- Factorial recovery isolates agent continuation and descendant withdrawal, verifies parity with the legacy policies, and exports seed-block intervals, family results and complete degradation traces.
+- Competitive attribution rankers share the same observable prefix. End-to-end scoring includes undetected origins. A controlled repair audit scores author, exact origin and decisive step separately.
+- Added PROV-O publication exports and scripted behavior annotations with timing, visibility and verification controls.
+- Separated the workflow reference evaluator from runtime operations, added frozen two-stage replay and distinguished format, action and workflow failures. The CPU workflow pilot now includes repeated-trial `pass^k` estimates on a small exploratory panel.
+- Published the reports, machine-readable outputs and literature-based methodology. Included the separately preregistered perfect-validator replication and marked the new noisy-validator protocol as awaiting explicit freeze and execution.
+
 ## v0.2.0 — 2026-12-26
 
 - Added first-alert attribution, origin-visibility strata and an observed-origin oracle.

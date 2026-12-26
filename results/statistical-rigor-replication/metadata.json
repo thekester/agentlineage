@@ -1,0 +1,7 @@
+{
+  "classification": "retrospective_resampling_sensitivity",
+  "bootstrap_replicates": 20000,
+  "inputs": [
+    "results\\factorial-preregistered\\scenario_outcomes.csv"
+  ]
+}

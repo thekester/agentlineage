@@ -1,0 +1,5 @@
+model,environment,tasks,workflow_passes,workflow_pass_rate,workflow_sample_variance,stage_one_passes,stage_two_attempted,stage_two_on_reference_passes,action_accuracy,model_requests,wrong_final_states,format_errors,unsupported_actions,generation_limits,incomplete_generations,blocked_stages
+qwen2.5:0.5b-instruct,software,2,0,0,0,0,2,1,0.25,4,2,0,0,0,0,0
+qwen2.5:0.5b-instruct,csv,2,0,0,0,0,2,0,0.0,4,2,0,0,0,0,0
+qwen2.5:1.5b-instruct,software,2,1,0.5,0.5,1,2,2,0.75,4,1,0,0,0,0,0
+qwen2.5:1.5b-instruct,csv,2,1,0.5,0.5,1,2,1,0.5,4,1,0,0,0,0,0

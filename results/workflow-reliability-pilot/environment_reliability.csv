@@ -1,0 +1,13 @@
+model,environment,k,tasks,trials,successes,pass_hat_k
+qwen2.5:0.5b-instruct,csv,1,2,6,0,0.0
+qwen2.5:0.5b-instruct,csv,2,2,6,0,0.0
+qwen2.5:0.5b-instruct,csv,3,2,6,0,0.0
+qwen2.5:0.5b-instruct,software,1,2,6,0,0.0
+qwen2.5:0.5b-instruct,software,2,2,6,0,0.0
+qwen2.5:0.5b-instruct,software,3,2,6,0,0.0
+qwen2.5:1.5b-instruct,csv,1,2,6,3,0.5
+qwen2.5:1.5b-instruct,csv,2,2,6,3,0.5
+qwen2.5:1.5b-instruct,csv,3,2,6,3,0.5
+qwen2.5:1.5b-instruct,software,1,2,6,3,0.5
+qwen2.5:1.5b-instruct,software,2,2,6,3,0.5
+qwen2.5:1.5b-instruct,software,3,2,6,3,0.5

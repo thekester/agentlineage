@@ -1,13 +1,36 @@
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
-from agentlineage.model import format_prompt, replay, rollout
+from agentlineage.model import choose_structured_action_diagnostic, format_prompt, replay, rollout
 from agentlineage.model_study import frozen_examples, load_fixture, score_predictions
 from agentlineage.scenarios import Event, Family, Plan, Scenario
 
 
 class ModelTests(unittest.TestCase):
+    def test_trial_sampling_options_are_sent_without_mutating_the_legacy_defaults(self):
+        response = {"done_reason": "stop", "response": '{"action":"source"}'}
+        with patch("agentlineage.model._request", return_value=response) as request:
+            choose_structured_action_diagnostic("local", "prompt", ("source",), cpu=True, seed=82, temperature=.7)
+            choose_structured_action_diagnostic("local", "prompt", ("source",), cpu=True)
+        repeated, default = (call.args[1]["options"] for call in request.call_args_list)
+        self.assertEqual((repeated["seed"], repeated["temperature"], repeated["num_gpu"]), (82, .7, 0))
+        self.assertEqual((default["seed"], default["temperature"], default["num_gpu"]), (13, 0, 0))
+
+    def test_structured_action_distinguishes_generation_format_and_catalog_failures(self):
+        cases = (
+            ({"done_reason": "length", "response": '{"action":"source"}'}, "generation_limit", None),
+            ({"done_reason": "stop"}, "malformed_response", None),
+            ({"done_reason": "stop", "response": '{"action": 3}'}, "malformed_response", None),
+            ({"done_reason": "stop", "response": '{"action":"outside"}'}, "unsupported_action", None),
+            ({"done_reason": "stop", "response": '{"action":"source"}'}, "accepted", "source"),
+        )
+        for response, status, action in cases:
+            with self.subTest(status=status), patch("agentlineage.model._request", return_value=response):
+                result = choose_structured_action_diagnostic("local", "prompt", ("source",))
+                self.assertEqual((result.status, result.action), (status, action))
+
     def test_external_replay_fixture_rejects_an_inconsistent_action_label(self):
         with TemporaryDirectory() as temporary:
             path = Path(temporary) / "fixture.jsonl"

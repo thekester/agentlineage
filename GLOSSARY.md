@@ -13,6 +13,12 @@ One immutable publication of an artifact. Its inputs are the exact versions read
 **Origin**:
 An artifact version where the experiment introduces a fault. A downstream version can have several origins.
 
+**Decisive step**:
+An injected version whose individual correction restores an originally failed task under the specified repair experiment and exact deliverable contract. Some failures require a set of corrections. [Repair protocol](docs/literature-audit.md#controlled-repair-protocol)
+
+**Scenario family**:
+A grouping defined by the generator's graph or fault-placement conditions. Behavioral failure modes require evidence from the execution trace.
+
 **Inspection**:
 A check of one publication against the quantity contract. The inspection may produce an alert.
 

@@ -1,0 +1,10 @@
+{
+  "classification": "scripted_contract_fixtures",
+  "cases": 8,
+  "required_version": 2,
+  "required_checks": [
+    "quantity",
+    "unit"
+  ],
+  "wall_seconds": 0.006
+}

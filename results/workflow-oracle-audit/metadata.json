@@ -1,0 +1,21 @@
+{
+  "classification": "retrospective_artifact_check",
+  "input_sha256": {
+    "workflow-pilot": {
+      "tasks.jsonl": "62a238c03caf6020d1532dac5afd74ead7bdc5154bb46afd916149f857371245",
+      "decisions.jsonl": "1f051864b03b36eef2761e4bcc6b339758a546fe25200224f44612dc2caca30b"
+    },
+    "literature-workflow-smoke": {
+      "tasks.jsonl": "b10fa94f59a21495e6fa48d2d3ef9542c2151cec5cc973965cd0510e0d28f104",
+      "decisions.jsonl": "beadbc1dc6a6309c82381738116888002cc7a3cdd14aa202f4769cf410bdfadf"
+    },
+    "workflow-reliability-pilot": {
+      "tasks.jsonl": "b10fa94f59a21495e6fa48d2d3ef9542c2151cec5cc973965cd0510e0d28f104",
+      "decisions.jsonl": "e38a6911d08853e70ee0a35af259f68aa2f88dfd2673fc19a112ecd072b912ca"
+    }
+  },
+  "task_records": 108,
+  "decision_records": 232,
+  "python": "3.11.9",
+  "wall_seconds": 0.036
+}

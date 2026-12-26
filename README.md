@@ -2,7 +2,7 @@
 
 AgentLineage is a synthetic benchmark for attributing and containing validation faults in workflows where four agents publish, consume, and revise shared artifacts. It compares origin attribution, recovery policies and inspection schedules on the same workloads.
 
-[Scientific revision](results/scientific-revision/REPORT.md) · [Held-out confirmation](results/confirmation-r1/REPORT.md) · [Original pilot](results/REPORT.md) · [Claims and evidence](CLAIMS.md) · [Experimental protocol](docs/protocol.md)
+[Scientific revision](results/scientific-revision/REPORT.md) · [Factorial recovery](results/factorial-recovery/REPORT.md) · [Attribution baselines](results/attribution-baselines/REPORT.md) · [Preregistered replication](results/factorial-preregistered/REPORT.md) · [Claims and evidence](CLAIMS.md)
 
 ## Run locally
 
@@ -28,6 +28,30 @@ python scripts/run_scientific_revision.py --phase confirm-attribution confirm-re
 
 The revision uses Python and CPU-only Ollama with two already installed models. Select `--phase tests attribution attribution-noisy sensitivity` for the standard-library experiments. The optional `figures` phase requires Matplotlib. The [revision plan](docs/scientific-revision-plan.md) fixes the diagnostic variants, and the [held-out protocol](docs/confirmation.md) fixes the confirmation scope.
 
+## Mechanism and workflow follow-up
+
+```powershell
+python -m experiments.factorial_recovery --output results/reproduced-factorial-recovery
+python -m experiments.attribution_baselines --output results/reproduced-attribution-baselines
+python -m experiments.workflow_pilot --output results/reproduced-workflow-pilot
+```
+
+The first two runs use the already published confirmation cohort for exploratory analysis. The factorial recovery report links to full traces and dependency graphs for every residual regression. The workflow pilot uses the two installed Qwen2.5 builds on CPU and checks two-stage synthetic function and CSV workflows with deterministic contracts. [Recovery case study](docs/recovery-degradations.md) · [Ranking protocol](docs/attribution-baselines.md) · [Workflow results](results/workflow-pilot/REPORT.md)
+
+The [factorial and attribution audit](docs/factorial-attribution-audit.md) provides the reproduction commands, strict pairing checks, adjusted intervals and end-to-end denominators. [Factorial audit results](results/factorial-recovery-audit/REPORT.md) · [Attribution audit results](results/attribution-baselines-audit/REPORT.md)
+
+The [literature audit](docs/literature-audit.md) documents the controlled repair endpoint, the workflow response diagnostics and the PROV-O export. [Repair results](results/literature-repair-audit/REPORT.md) · [Provenance export](results/literature-provenance-audit/publications.jsonld)
+
+Two follow-ups exercise [trace-based behavior annotations](docs/behavior-contracts.md) and [repeated-trial workflow reliability](docs/workflow-reliability.md). [Behavior outcomes](results/behavior-contract-fixtures/REPORT.md) · [Reliability pilot](results/workflow-reliability-pilot/REPORT.md)
+
+The [workflow oracle and replay audit](docs/workflow-oracle-and-replay.md) separates the scoring implementation from the runtime operations and tests frozen model inputs against interactive executions. [Archived score checks](results/workflow-oracle-audit/REPORT.md) · [Local replay results](results/workflow-mode-audit/REPORT.md)
+
+## Resampling and prospective replication
+
+The [historical sensitivity analysis](results/statistical-rigor/REPORT.md) compares scenario, seed and family bootstrap intervals. The [factorial preregistration](docs/preregistration-factorial.md) fixes the two primary margins and the 30-seed replication design. The [prospective report](results/factorial-preregistered/REPORT.md) records the first public GitHub commit, timestamp evidence and the separately published results. The [replication sensitivity analysis](results/statistical-rigor-replication/REPORT.md) compares the decision bounds under alternative resampling units.
+
+The [noisy-validator replication protocol](docs/preregistration-factorial-r2.md) reserves a separate cohort and awaits the study owner's explicit freeze and commit.
+
 ## Reproduce the follow-up audit
 
 ```powershell
@@ -39,7 +63,7 @@ python -m agentlineage.model_study --output results/reproduction-al-03 --prompts
 
 The attribution runner now exports one row per alert and method plus an observed-origin oracle. The sensitivity runner covers six graph shapes, streaming inspection, matched-cost recovery, and semantic faults. The model study uses the two local models below by default. See the [audit plan](docs/audit-protocol.md), the [reproducibility guide](docs/reproducibility.md), and the [held-out confirmation protocol](docs/confirmation.md).
 
-The [short research note](paper/main.pdf) includes figures for alert timing and cost-matched recovery.
+The [short research note](paper/main.pdf) includes figures for alert timing and cost-matched recovery. The [literature review](docs/related-work.md) connects the design to multi-agent attribution and provenance. The [scientific methodology](docs/research-methodology.md) covers reproducibility, uncertainty, benchmark selection, and leakage.
 
 ### Optional model pilot
 

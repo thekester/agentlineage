@@ -1,0 +1,5 @@
+model,environment,tasks,workflow_passes,workflow_pass_rate,workflow_sample_variance,stage_one_passes,stage_two_on_reference_passes,action_accuracy,format_errors
+qwen2.5:0.5b-instruct,software,50,8,0.16,0.13714285714285715,27,19,0.46,0
+qwen2.5:0.5b-instruct,csv,50,0,0,0,7,3,0.1,0
+qwen2.5:1.5b-instruct,software,50,19,0.38,0.24040816326530612,33,32,0.65,0
+qwen2.5:1.5b-instruct,csv,50,41,0.82,0.15061224489795919,45,45,0.9,0

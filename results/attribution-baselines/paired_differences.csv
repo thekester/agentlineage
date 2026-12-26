@@ -1,0 +1,17 @@
+metric,treatment,baseline,n,estimate,ci_low,ci_high
+unobserved_alert_top1,earliest_ancestor,last_writer,53,0.32358490566037734,0.20849056603773586,0.4415094339622641
+any_origin_scenario_rate,earliest_ancestor,last_writer,200,-0.05,-0.115,0.015
+unobserved_alert_top1,earliest_ancestor,validated,53,0.32358490566037734,0.20849056603773586,0.4415094339622641
+any_origin_scenario_rate,earliest_ancestor,validated,200,-0.05,-0.115,0.015
+unobserved_alert_top1,earliest_ancestor,random_ancestor,53,0.045597484276729564,-0.05817610062893081,0.1509433962264151
+any_origin_scenario_rate,earliest_ancestor,random_ancestor,200,-0.015,-0.045,0.015
+unobserved_alert_top1,earliest_ancestor,latest_ancestor,53,0.03836477987421384,-0.12389937106918239,0.19811320754716985
+any_origin_scenario_rate,earliest_ancestor,latest_ancestor,200,-0.015,-0.06,0.03
+unobserved_alert_top1,earliest_ancestor,highest_out_degree,53,0.025157232704402517,-0.09591194968553458,0.14150943396226418
+any_origin_scenario_rate,earliest_ancestor,highest_out_degree,200,-0.02,-0.055,0.015
+unobserved_alert_top1,earliest_ancestor,highest_centrality,53,-0.09339622641509433,-0.2537735849056604,0.06635220125786166
+any_origin_scenario_rate,earliest_ancestor,highest_centrality,200,-0.065,-0.115,-0.015
+unobserved_alert_top1,earliest_ancestor,time_only,53,0.20723270440251573,0.07798742138364782,0.33773584905660375
+any_origin_scenario_rate,earliest_ancestor,time_only,200,0.13,0.075,0.185
+unobserved_alert_top1,earliest_ancestor,graph_only,53,0.037106918238993716,-0.010691823899371067,0.09748427672955975
+any_origin_scenario_rate,earliest_ancestor,graph_only,200,0.005,-0.01,0.025
