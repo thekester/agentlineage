@@ -1,0 +1,8 @@
+{
+  "study": "AgentLineage R2",
+  "approved_commit": "9bfbf8abfcfbc0bc791febebb4f6da3cf278e731",
+  "approval": "Explicit study owner approval in this session before collection",
+  "recorded_utc": "2026-12-27T10:37:33.1236255Z",
+  "origin_main_push_reflog_utc": "2026-12-26T23:10:09Z",
+  "output": "results/factorial-replication-r2"
+}

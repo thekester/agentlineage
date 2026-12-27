@@ -1,0 +1,39 @@
+{
+  "classification": "exploratory",
+  "models": [
+    {
+      "name": "qwen2.5:0.5b-instruct",
+      "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+      "options": {
+        "temperature": 0.7,
+        "num_predict": 64,
+        "num_ctx": 1024,
+        "num_gpu": 0,
+        "num_thread": 4
+      },
+      "runtime_at_end": {
+        "size": 445172939,
+        "size_vram": 0
+      }
+    },
+    {
+      "name": "qwen2.5:1.5b-instruct",
+      "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "options": {
+        "temperature": 0.7,
+        "num_predict": 64,
+        "num_ctx": 1024,
+        "num_gpu": 0,
+        "num_thread": 4
+      },
+      "runtime_at_end": {
+        "size": 1081910230,
+        "size_vram": 0
+      }
+    }
+  ],
+  "tasks_per_environment": 2,
+  "interactive_tasks_per_environment": 1,
+  "trials": 3,
+  "actual_model_requests": 210
+}

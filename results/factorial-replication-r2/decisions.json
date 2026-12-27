@@ -1,0 +1,30 @@
+[
+  {
+    "metric": "task_completion_rate",
+    "contrast": "continue_agent_main",
+    "direction": "above",
+    "threshold": 0.02,
+    "estimate": 0.06698888888888889,
+    "ci_low": 0.0595388888888889,
+    "ci_high": 0.07426111111111114,
+    "n": 1500,
+    "seed_blocks": 30,
+    "adjusted_tail": 0.025,
+    "adjusted_one_sided_bound": 0.0595388888888889,
+    "passes": true
+  },
+  {
+    "metric": "remaining_invalid_artifacts",
+    "contrast": "withdraw_with_agent_continuing",
+    "direction": "below",
+    "threshold": -0.1,
+    "estimate": -0.496,
+    "ci_low": -0.5886666666666667,
+    "ci_high": -0.41,
+    "n": 1500,
+    "seed_blocks": 30,
+    "adjusted_tail": 0.025,
+    "adjusted_one_sided_bound": -0.41,
+    "passes": true
+  }
+]

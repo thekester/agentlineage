@@ -12,6 +12,18 @@ Yu and Cui define the origin as the agent and program version that introduced ob
 
 CASPIAN studies detection and attribution in streams of multi-agent events. The offline, online and partial comparison in AgentLineage isolates a simpler design choice about when dependency information becomes available. [CASPIAN](https://arxiv.org/abs/2605.19240)
 
+## Position and action identifiers
+
+The [CSV pilot](model-panel-results.md#archived-csv-pilot) has a confound. The operation `normalize_code` is first both in the prompt and in the JSON schema. Three distinct questions follow.
+
+**Does reordering the same options change a decision?** Wang et al. ask a judge to compare two responses in both orders. Their conflict rate counts disagreements after mapping the judgments back to the same candidates. Their balanced evaluation combines judgments across orders. AgentLineage asks a model to execute one of 17 operations. We decode each identifier before comparing choices and keep each order separate. A changed action can be correct even if neither order chose its first option. [Wang et al., §§2.2 and 3.2](https://arxiv.org/abs/2305.17926v2) · [Paired contrasts](../results/position-diagnostics/isolated_contrasts.csv)
+
+**Does the requested operation become harder to find in some positions?** Liu et al. move relevant information within a long context for document question answering and key-value retrieval. Their results motivate a plot of accuracy against the location of the target. For a short catalog we record the requested operation's one-based rank separately in the prompt and the enum. The model may select the first option very often while the correct answer is seldom first. A slot in an ordered list is different from the number of tokens separating a query and its evidence. The four-task panel cannot support a claim about a U-shaped accuracy curve. [Liu et al., Figures 5 and 7](https://arxiv.org/abs/2307.03172v3) · [Target counts and accuracy](../results/position-diagnostics/target_positions.csv)
+
+**Does the name itself matter?** Zhao et al. study answer preferences in few-shot prompts and use content-free inputs to estimate a correction to class scores. The G/H contrast holds both permutations fixed and changes identifiers. This can change lexical cues, token counts and the decoding constraints. The runner records only the selected identifier and response status. An observed action frequency over different requests cannot recover a probability distribution over labels for one request. A future calibration experiment would need a defined neutral input and a scoring interface for the complete candidate strings. [Zhao et al., §§4–5](https://arxiv.org/abs/2102.09690v2) · [Experiment design](exploratory-workflows.md#structured-action-selection)
+
+The [supplement](../paper/position-supplement.pdf) works through the distinction between changing a choice and keeping the same slot. The [reading guide](reading-guide.md) connects these papers to attribution, validation and uncertainty.
+
 ## Environment construction and repeated evaluation
 
 **AgentBench** defines interactive evaluations through environment state, observations, actions, transitions, and task rewards. Its termination categories distinguish malformed responses, unsupported actions, and evaluation limits. The Python and CSV pilot exposes a typed operation catalog and scores exact final output. The current runner distinguishes malformed output, unsupported operations, generation limits and incorrect final states. Missing intermediate data blocks the next call. The inventory fixture's frozen replay and the interactive rollout remain distinct evaluations. [Liu et al., §§2–3, arXiv v3](https://arxiv.org/abs/2308.03688v3) · [Workflow protocol](workflow-pilot.md)

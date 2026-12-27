@@ -1,0 +1,10 @@
+{
+  "classification": "exploratory_retrospective",
+  "source": "results/factorial-preregistered/scenario_outcomes.csv",
+  "sha256": "bb9a3be7681cd87be9e9ab90c7bca28b7465d5a451687627f851c5585b8d760d",
+  "blocks": 30,
+  "replicates": 20000,
+  "bootstrap_seed": 213,
+  "threshold_inclusive": 5,
+  "cases": 1500
+}

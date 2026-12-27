@@ -1,0 +1,10 @@
+model,mode,arm,stage,scheduled,accepted,requests,action_accuracy,state_accuracy,entropy_bits,prompt_first_rate,prompt_mean_position,enum_first_rate,enum_mean_position,tasks,passes,workflow_success
+qwen2.5:0.5b-instruct,interactive,A,1,50,50,50,0.14,0.14,0.4689955935892812,0.9,2,0.9,2,,,
+qwen2.5:0.5b-instruct,interactive,A,2,50,50,50,0.06,0,0.24229218908241482,0.96,1.4,0.96,1.4,,,
+qwen2.5:0.5b-instruct,interactive,A,both,100,100,100,0.1,0.07,0.36592365090022316,0.93,1.7,0.93,1.7,50,0,0
+qwen2.5:1.5b-instruct,interactive,A,1,50,50,50,0.9,0.9,3.567210311338979,0.04,9.58,0.04,9.58,,,
+qwen2.5:1.5b-instruct,interactive,A,2,50,50,50,0.9,0.82,3.7733404410681146,0.04,9.64,0.04,9.64,,,
+qwen2.5:1.5b-instruct,interactive,A,both,100,100,100,0.9,0.86,3.77865558097841,0.04,9.61,0.04,9.61,50,41,0.82
+first_displayed,interactive,A,1,50,50,0,0.04,0.04,-0.0,1,1,1,1,,,
+first_displayed,interactive,A,2,50,50,0,0.02,0,-0.0,1,1,1,1,,,
+first_displayed,interactive,A,both,100,100,0,0.03,0.02,-0.0,1,1,1,1,50,0,0

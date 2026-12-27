@@ -1,0 +1,2066 @@
+{
+  "case": "case-0519",
+  "family": "propagated",
+  "seed": 43107,
+  "faults": [
+    4
+  ],
+  "inspection_slots": [
+    1,
+    4,
+    6,
+    9,
+    11,
+    14,
+    16,
+    19
+  ],
+  "decision_clock": 21,
+  "validation_latency": 2,
+  "validator": {
+    "false_positive": 0.02,
+    "false_negative": 0.1
+  },
+  "deliverables": [
+    "lot-05",
+    "lot-11",
+    "lot-17",
+    "lot-22",
+    "lot-23",
+    "lot-35"
+  ],
+  "observations": [
+    {
+      "clock": 21,
+      "step": 1,
+      "alert": false
+    },
+    {
+      "clock": 21,
+      "step": 4,
+      "alert": true
+    },
+    {
+      "clock": 21,
+      "step": 6,
+      "alert": false
+    },
+    {
+      "clock": 21,
+      "step": 9,
+      "alert": false
+    },
+    {
+      "clock": 21,
+      "step": 11,
+      "alert": false
+    },
+    {
+      "clock": 21,
+      "step": 14,
+      "alert": false
+    },
+    {
+      "clock": 21,
+      "step": 16,
+      "alert": false
+    },
+    {
+      "clock": 21,
+      "step": 19,
+      "alert": false
+    }
+  ],
+  "degradations": [
+    {
+      "baseline": "local",
+      "candidate": "withdraw_only",
+      "metric": "remaining_invalid_artifacts",
+      "baseline_value": 1,
+      "candidate_value": 4,
+      "difference": 3
+    },
+    {
+      "baseline": "local_with_descendants",
+      "candidate": "withdraw_only",
+      "metric": "remaining_invalid_artifacts",
+      "baseline_value": 0,
+      "candidate_value": 4,
+      "difference": 4
+    },
+    {
+      "baseline": "local_with_descendants",
+      "candidate": "withdraw_only",
+      "metric": "recovery_success",
+      "baseline_value": 1,
+      "candidate_value": 0,
+      "difference": -1
+    }
+  ],
+  "events": [
+    {
+      "step": 0,
+      "agent": "assembly",
+      "artifact": "lot-00",
+      "version": 1,
+      "parents": [],
+      "source_quantity": 14,
+      "quantity": 14,
+      "origins": []
+    },
+    {
+      "step": 1,
+      "agent": "intake",
+      "artifact": "lot-01",
+      "version": 1,
+      "parents": [
+        0
+      ],
+      "source_quantity": 67,
+      "quantity": 14,
+      "origins": []
+    },
+    {
+      "step": 2,
+      "agent": "review",
+      "artifact": "lot-02",
+      "version": 1,
+      "parents": [],
+      "source_quantity": 35,
+      "quantity": 35,
+      "origins": []
+    },
+    {
+      "step": 3,
+      "agent": "dispatch",
+      "artifact": "lot-03",
+      "version": 1,
+      "parents": [
+        1
+      ],
+      "source_quantity": 71,
+      "quantity": 14,
+      "origins": []
+    },
+    {
+      "step": 4,
+      "agent": "review",
+      "artifact": "lot-04",
+      "version": 1,
+      "parents": [
+        2
+      ],
+      "source_quantity": 7,
+      "quantity": -1,
+      "origins": [
+        4
+      ]
+    },
+    {
+      "step": 5,
+      "agent": "assembly",
+      "artifact": "lot-05",
+      "version": 1,
+      "parents": [
+        1,
+        2
+      ],
+      "source_quantity": 68,
+      "quantity": 49,
+      "origins": []
+    },
+    {
+      "step": 6,
+      "agent": "intake",
+      "artifact": "lot-06",
+      "version": 1,
+      "parents": [],
+      "source_quantity": 42,
+      "quantity": 42,
+      "origins": []
+    },
+    {
+      "step": 7,
+      "agent": "dispatch",
+      "artifact": "lot-07",
+      "version": 1,
+      "parents": [
+        3
+      ],
+      "source_quantity": 1,
+      "quantity": 14,
+      "origins": []
+    },
+    {
+      "step": 8,
+      "agent": "intake",
+      "artifact": "lot-08",
+      "version": 1,
+      "parents": [],
+      "source_quantity": 21,
+      "quantity": 21,
+      "origins": []
+    },
+    {
+      "step": 9,
+      "agent": "dispatch",
+      "artifact": "lot-09",
+      "version": 1,
+      "parents": [],
+      "source_quantity": 71,
+      "quantity": 71,
+      "origins": []
+    },
+    {
+      "step": 10,
+      "agent": "review",
+      "artifact": "lot-10",
+      "version": 1,
+      "parents": [],
+      "source_quantity": 4,
+      "quantity": 4,
+      "origins": []
+    },
+    {
+      "step": 11,
+      "agent": "assembly",
+      "artifact": "lot-11",
+      "version": 1,
+      "parents": [],
+      "source_quantity": 58,
+      "quantity": 58,
+      "origins": []
+    },
+    {
+      "step": 12,
+      "agent": "intake",
+      "artifact": "lot-12",
+      "version": 1,
+      "parents": [
+        8
+      ],
+      "source_quantity": 84,
+      "quantity": 21,
+      "origins": []
+    },
+    {
+      "step": 13,
+      "agent": "assembly",
+      "artifact": "lot-13",
+      "version": 1,
+      "parents": [
+        4,
+        11
+      ],
+      "source_quantity": 26,
+      "quantity": -1,
+      "origins": [
+        4
+      ]
+    },
+    {
+      "step": 14,
+      "agent": "dispatch",
+      "artifact": "lot-11",
+      "version": 2,
+      "parents": [],
+      "source_quantity": 96,
+      "quantity": 96,
+      "origins": []
+    },
+    {
+      "step": 15,
+      "agent": "review",
+      "artifact": "lot-15",
+      "version": 1,
+      "parents": [],
+      "source_quantity": 4,
+      "quantity": 4,
+      "origins": []
+    },
+    {
+      "step": 16,
+      "agent": "assembly",
+      "artifact": "lot-16",
+      "version": 1,
+      "parents": [],
+      "source_quantity": 3,
+      "quantity": 3,
+      "origins": []
+    },
+    {
+      "step": 17,
+      "agent": "dispatch",
+      "artifact": "lot-17",
+      "version": 1,
+      "parents": [],
+      "source_quantity": 64,
+      "quantity": 64,
+      "origins": []
+    },
+    {
+      "step": 18,
+      "agent": "review",
+      "artifact": "lot-18",
+      "version": 1,
+      "parents": [
+        17
+      ],
+      "source_quantity": 73,
+      "quantity": 64,
+      "origins": []
+    },
+    {
+      "step": 19,
+      "agent": "intake",
+      "artifact": "lot-19",
+      "version": 1,
+      "parents": [
+        15
+      ],
+      "source_quantity": 50,
+      "quantity": 4,
+      "origins": []
+    },
+    {
+      "step": 20,
+      "agent": "review",
+      "artifact": "lot-13",
+      "version": 2,
+      "parents": [
+        8,
+        13
+      ],
+      "source_quantity": 65,
+      "quantity": -1,
+      "origins": [
+        4
+      ]
+    },
+    {
+      "step": 21,
+      "agent": "dispatch",
+      "artifact": "lot-21",
+      "version": 1,
+      "parents": [
+        10
+      ],
+      "source_quantity": 46,
+      "quantity": 4,
+      "origins": []
+    },
+    {
+      "step": 22,
+      "agent": "assembly",
+      "artifact": "lot-22",
+      "version": 1,
+      "parents": [],
+      "source_quantity": 14,
+      "quantity": 14,
+      "origins": []
+    },
+    {
+      "step": 23,
+      "agent": "intake",
+      "artifact": "lot-23",
+      "version": 1,
+      "parents": [],
+      "source_quantity": 88,
+      "quantity": 88,
+      "origins": []
+    },
+    {
+      "step": 24,
+      "agent": "assembly",
+      "artifact": "lot-24",
+      "version": 1,
+      "parents": [],
+      "source_quantity": 95,
+      "quantity": 95,
+      "origins": []
+    },
+    {
+      "step": 25,
+      "agent": "intake",
+      "artifact": "lot-25",
+      "version": 1,
+      "parents": [],
+      "source_quantity": 91,
+      "quantity": 91,
+      "origins": []
+    },
+    {
+      "step": 26,
+      "agent": "review",
+      "artifact": "lot-26",
+      "version": 1,
+      "parents": [],
+      "source_quantity": 78,
+      "quantity": 78,
+      "origins": []
+    },
+    {
+      "step": 27,
+      "agent": "dispatch",
+      "artifact": "lot-26",
+      "version": 2,
+      "parents": [
+        25,
+        26
+      ],
+      "source_quantity": 47,
+      "quantity": 68,
+      "origins": []
+    },
+    {
+      "step": 28,
+      "agent": "intake",
+      "artifact": "lot-28",
+      "version": 1,
+      "parents": [
+        16,
+        24
+      ],
+      "source_quantity": 2,
+      "quantity": 98,
+      "origins": []
+    },
+    {
+      "step": 29,
+      "agent": "dispatch",
+      "artifact": "lot-22",
+      "version": 2,
+      "parents": [
+        22
+      ],
+      "source_quantity": 68,
+      "quantity": 14,
+      "origins": []
+    },
+    {
+      "step": 30,
+      "agent": "assembly",
+      "artifact": "lot-05",
+      "version": 2,
+      "parents": [
+        19
+      ],
+      "source_quantity": 88,
+      "quantity": 4,
+      "origins": []
+    },
+    {
+      "step": 31,
+      "agent": "review",
+      "artifact": "lot-31",
+      "version": 1,
+      "parents": [
+        19,
+        20
+      ],
+      "source_quantity": 26,
+      "quantity": -1,
+      "origins": [
+        4
+      ]
+    },
+    {
+      "step": 32,
+      "agent": "review",
+      "artifact": "lot-32",
+      "version": 1,
+      "parents": [],
+      "source_quantity": 16,
+      "quantity": 16,
+      "origins": []
+    },
+    {
+      "step": 33,
+      "agent": "assembly",
+      "artifact": "lot-22",
+      "version": 3,
+      "parents": [],
+      "source_quantity": 24,
+      "quantity": 24,
+      "origins": []
+    },
+    {
+      "step": 34,
+      "agent": "dispatch",
+      "artifact": "lot-15",
+      "version": 2,
+      "parents": [],
+      "source_quantity": 15,
+      "quantity": 15,
+      "origins": []
+    },
+    {
+      "step": 35,
+      "agent": "intake",
+      "artifact": "lot-35",
+      "version": 1,
+      "parents": [
+        31,
+        33
+      ],
+      "source_quantity": 34,
+      "quantity": -1,
+      "origins": [
+        4
+      ]
+    },
+    {
+      "step": 36,
+      "agent": "intake",
+      "artifact": "lot-36",
+      "version": 1,
+      "parents": [],
+      "source_quantity": 95,
+      "quantity": 95,
+      "origins": []
+    },
+    {
+      "step": 37,
+      "agent": "assembly",
+      "artifact": "lot-37",
+      "version": 1,
+      "parents": [],
+      "source_quantity": 85,
+      "quantity": 85,
+      "origins": []
+    },
+    {
+      "step": 38,
+      "agent": "dispatch",
+      "artifact": "lot-38",
+      "version": 1,
+      "parents": [],
+      "source_quantity": 18,
+      "quantity": 18,
+      "origins": []
+    },
+    {
+      "step": 39,
+      "agent": "review",
+      "artifact": "lot-39",
+      "version": 1,
+      "parents": [
+        31,
+        37
+      ],
+      "source_quantity": 86,
+      "quantity": -1,
+      "origins": [
+        4
+      ]
+    }
+  ],
+  "runs": {
+    "local": {
+      "metrics": {
+        "case": "case-0519",
+        "family": "propagated",
+        "seed": 43107,
+        "policy": "local",
+        "has_fault": true,
+        "decision_clock": 21,
+        "stop_agent": true,
+        "withdraw_descendants": false,
+        "withdraw_detected": true,
+        "inspections": 8,
+        "active_valid_artifacts": 26,
+        "remaining_invalid_artifacts": 1,
+        "valid_work_lost": 3,
+        "false_quarantine_rate": 0.0,
+        "recovery_success": 0,
+        "task_completion_rate": 0.8333333333333334
+      },
+      "active_steps": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        23,
+        24,
+        25,
+        28,
+        30,
+        33,
+        34,
+        36,
+        37,
+        38
+      ],
+      "invalid_active": [
+        20
+      ],
+      "withdrawn": [
+        4
+      ],
+      "skipped": [
+        26,
+        27,
+        31,
+        32,
+        35,
+        39
+      ],
+      "journal": [
+        {
+          "clock": 0,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 1,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 2,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 3,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 4,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 5,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 6,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 7,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 8,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 9,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 10,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 11,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 12,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 13,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 14,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 15,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 16,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 17,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 18,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 19,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 20,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 21,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 1,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 4,
+          "alert": true,
+          "withdrawn": [
+            4
+          ],
+          "stopped_agent": "review",
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 6,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 9,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 11,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 14,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 16,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 19,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 22,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 23,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 24,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 25,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 26,
+          "state": "agent_stopped",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 27,
+          "state": "unavailable_input",
+          "unavailable_parents": [
+            26
+          ],
+          "type": "publication"
+        },
+        {
+          "clock": 28,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 29,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 30,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 31,
+          "state": "agent_stopped",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 32,
+          "state": "agent_stopped",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 33,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 34,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 35,
+          "state": "unavailable_input",
+          "unavailable_parents": [
+            31
+          ],
+          "type": "publication"
+        },
+        {
+          "clock": 36,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 37,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 38,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 39,
+          "state": "agent_stopped",
+          "unavailable_parents": [
+            31
+          ],
+          "type": "publication"
+        }
+      ]
+    },
+    "local_with_descendants": {
+      "metrics": {
+        "case": "case-0519",
+        "family": "propagated",
+        "seed": 43107,
+        "policy": "local_with_descendants",
+        "has_fault": true,
+        "decision_clock": 21,
+        "stop_agent": true,
+        "withdraw_descendants": true,
+        "withdraw_detected": true,
+        "inspections": 8,
+        "active_valid_artifacts": 26,
+        "remaining_invalid_artifacts": 0,
+        "valid_work_lost": 3,
+        "false_quarantine_rate": 0.0,
+        "recovery_success": 1,
+        "task_completion_rate": 0.8333333333333334
+      },
+      "active_steps": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14,
+        16,
+        17,
+        18,
+        19,
+        21,
+        23,
+        24,
+        25,
+        28,
+        30,
+        33,
+        34,
+        36,
+        37,
+        38
+      ],
+      "invalid_active": [],
+      "withdrawn": [
+        4,
+        13,
+        20
+      ],
+      "skipped": [
+        26,
+        27,
+        31,
+        32,
+        35,
+        39
+      ],
+      "journal": [
+        {
+          "clock": 0,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 1,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 2,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 3,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 4,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 5,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 6,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 7,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 8,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 9,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 10,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 11,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 12,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 13,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 14,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 15,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 16,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 17,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 18,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 19,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 20,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 21,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 1,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 4,
+          "alert": true,
+          "withdrawn": [
+            4,
+            13,
+            20
+          ],
+          "stopped_agent": "review",
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 6,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 9,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 11,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 14,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 16,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 19,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 22,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 23,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 24,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 25,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 26,
+          "state": "agent_stopped",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 27,
+          "state": "unavailable_input",
+          "unavailable_parents": [
+            26
+          ],
+          "type": "publication"
+        },
+        {
+          "clock": 28,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 29,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 30,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 31,
+          "state": "agent_stopped",
+          "unavailable_parents": [
+            20
+          ],
+          "type": "publication"
+        },
+        {
+          "clock": 32,
+          "state": "agent_stopped",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 33,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 34,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 35,
+          "state": "unavailable_input",
+          "unavailable_parents": [
+            31
+          ],
+          "type": "publication"
+        },
+        {
+          "clock": 36,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 37,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 38,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 39,
+          "state": "agent_stopped",
+          "unavailable_parents": [
+            31
+          ],
+          "type": "publication"
+        }
+      ]
+    },
+    "withdraw_only": {
+      "metrics": {
+        "case": "case-0519",
+        "family": "propagated",
+        "seed": 43107,
+        "policy": "withdraw_only",
+        "has_fault": true,
+        "decision_clock": 21,
+        "stop_agent": false,
+        "withdraw_descendants": false,
+        "withdraw_detected": true,
+        "inspections": 8,
+        "active_valid_artifacts": 28,
+        "remaining_invalid_artifacts": 4,
+        "valid_work_lost": 0,
+        "false_quarantine_rate": 0.0,
+        "recovery_success": 0,
+        "task_completion_rate": 0.8333333333333334
+      },
+      "active_steps": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        23,
+        24,
+        25,
+        27,
+        28,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "invalid_active": [
+        20,
+        31,
+        35,
+        39
+      ],
+      "withdrawn": [
+        4
+      ],
+      "skipped": [],
+      "journal": [
+        {
+          "clock": 0,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 1,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 2,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 3,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 4,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 5,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 6,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 7,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 8,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 9,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 10,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 11,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 12,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 13,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 14,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 15,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 16,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 17,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 18,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 19,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 20,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 21,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 1,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 4,
+          "alert": true,
+          "withdrawn": [
+            4
+          ],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 6,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 9,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 11,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 14,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 16,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 19,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 22,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 23,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 24,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 25,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 26,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 27,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 28,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 29,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 30,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 31,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 32,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 33,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 34,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 35,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 36,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 37,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 38,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 39,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        }
+      ]
+    },
+    "targeted": {
+      "metrics": {
+        "case": "case-0519",
+        "family": "propagated",
+        "seed": 43107,
+        "policy": "targeted",
+        "has_fault": true,
+        "decision_clock": 21,
+        "stop_agent": false,
+        "withdraw_descendants": true,
+        "withdraw_detected": true,
+        "inspections": 8,
+        "active_valid_artifacts": 28,
+        "remaining_invalid_artifacts": 0,
+        "valid_work_lost": 0,
+        "false_quarantine_rate": 0.0,
+        "recovery_success": 1,
+        "task_completion_rate": 0.8333333333333334
+      },
+      "active_steps": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14,
+        16,
+        17,
+        18,
+        19,
+        21,
+        23,
+        24,
+        25,
+        27,
+        28,
+        30,
+        32,
+        33,
+        34,
+        36,
+        37,
+        38
+      ],
+      "invalid_active": [],
+      "withdrawn": [
+        4,
+        13,
+        20
+      ],
+      "skipped": [
+        31,
+        35,
+        39
+      ],
+      "journal": [
+        {
+          "clock": 0,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 1,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 2,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 3,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 4,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 5,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 6,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 7,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 8,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 9,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 10,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 11,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 12,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 13,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 14,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 15,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 16,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 17,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 18,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 19,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 20,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 21,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 1,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 4,
+          "alert": true,
+          "withdrawn": [
+            4,
+            13,
+            20
+          ],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 6,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 9,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 11,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 14,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 16,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 21,
+          "inspected_step": 19,
+          "alert": false,
+          "withdrawn": [],
+          "stopped_agent": null,
+          "type": "inspection"
+        },
+        {
+          "clock": 22,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 23,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 24,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 25,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 26,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 27,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 28,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 29,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 30,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 31,
+          "state": "unavailable_input",
+          "unavailable_parents": [
+            20
+          ],
+          "type": "publication"
+        },
+        {
+          "clock": 32,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 33,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 34,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 35,
+          "state": "unavailable_input",
+          "unavailable_parents": [
+            31
+          ],
+          "type": "publication"
+        },
+        {
+          "clock": 36,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 37,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 38,
+          "state": "published",
+          "unavailable_parents": [],
+          "type": "publication"
+        },
+        {
+          "clock": 39,
+          "state": "unavailable_input",
+          "unavailable_parents": [
+            31
+          ],
+          "type": "publication"
+        }
+      ]
+    }
+  }
+}

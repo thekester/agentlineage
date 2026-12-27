@@ -1,0 +1,245 @@
+% Compile twice with XeLaTeX. See README.md for the data and figure checks.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=5.60in,textheight=9.02in,top=0.98in,footskip=24pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,booktabs,graphicx,xcolor}
+\definecolor{link}{HTML}{075D8B}
+\usepackage[colorlinks=true,urlcolor=link,citecolor=link,linkcolor=link]{hyperref}
+\hypersetup{pdftitle={Separating Agent Availability from Fault Containment in Multi-Agent Recovery},
+ pdfauthor={Théophile Avenel},pdfsubject={AgentLineage research preprint}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\tabcolsep}{4.6pt}
+\renewcommand{\arraystretch}{1.10}
+\renewcommand{\baselinestretch}{1.035}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.0ex plus -.2ex}{.55ex}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex plus -.2ex}{.25ex}{\normalsize\bfseries}}
+\makeatother
+\newcommand{\fig}[3]{\par\medskip\noindent\includegraphics[width=\linewidth]{#1.pdf}\par
+ \refstepcounter{figure}\label{#1}{\small\textbf{Figure~\thefigure. #2} #3\par}\smallskip}
+\newcommand{\tabtitle}[2]{\par\smallskip\refstepcounter{table}\label{#1}{\small\textbf{Table~\thetable.} #2\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\textbf{#1}\enspace}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\repo}[2]{\href{https://github.com/thekester/agentlineage/#1}{#2}}
+\newcommand{\name}[1]{\texttt{\small #1}}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\hrule height 3pt
+\vspace{11pt}
+{\centering\fontsize{17.8}{20.8}\selectfont\bfseries
+Separating Agent Availability from Fault\\
+Containment in Multi-Agent Recovery\par}
+\vspace{6pt}
+\hrule height .7pt
+\vspace{9pt}
+{\centering\large\bfseries Théophile Avenel\par}
+{\centering\small\repo{}{AgentLineage}\hspace{1em} December 2026\par}
+\vspace{5pt}
+{\centering\bfseries Keeping the author active preserves work. Withdrawing copies limits propagation.\par}
+\vspace{6pt}
+{\centering\large\bfseries Abstract\par}
+\begingroup\leftskip=1.55em\rightskip=1.55em
+When an agent publishes a faulty record, a monitor can stop its author, withdraw dependent records, or do both. A comparison that changes both actions at once cannot tell us why recovery improves. We separate them in AgentLineage, a simulator in which agents share and revise inventory records. Each policy receives the same inspection results at the same time. Keeping the author active increases the fraction of completed deliverables by about six percentage points. With the author active, withdrawing dependent records reduces the number of invalid versions left in use. Both findings recur with a noisy validator. The policy that completes the most work can still leave more cases with a residual error. We trace this difference to independent work and to revisions that can no longer run after their inputs disappear. These results concern a fixed synthetic workload with exact dependency records and a shared intervention time.\par
+\endgroup
+
+\section{Introduction}
+\lead{In simple words.} A warehouse clerk enters the wrong quantity. A colleague copies it into a running total before the mistake comes to light. Suspending the clerk delays the next shipment but leaves the copied total in use. Deleting the total prevents another report from relying on it, yet the clerk can still process the next shipment.
+
+\fig{mechanism}{The two decisions affect different work.}{Every policy withdraws the alerted entry. A descendant is a version that used that entry, directly or indirectly. Its removal can block a future report. Stopping the author can also block an unrelated job with no such dependency.}
+
+For researchers evaluating multi-agent monitors, the choice of baseline matters. A policy that keeps the clerk working and withdraws the total might beat one that stops the clerk and leaves the total in place. Attributing the entire difference to tracing dependencies would give provenance credit for work that any available clerk could do. We measure the contribution of each decision by changing it while holding the other fixed.
+
+\vfill
+\hrule width .27\linewidth height .4pt
+{\footnotesize Research preprint. Code and study records at \repo{}{github.com/thekester/agentlineage}.\par}
+\newpage
+
+\section{What the monitor can change}
+\subsection{Publications, revisions and faults}
+Four agents handle intake, review, assembly and dispatch. A scenario schedules 40 publications. Each publication creates an immutable version of an inventory record. A directed edge points from a specific input version to the publication that read it. The graph records reads across agents. A later revision of the same record can read different inputs or start from scratch.
+
+The simulator draws the order of the four agents afresh for each group of four publications. Seven scheduled publications revise existing records. Each publication can read up to two recent versions. Source quantities are positive integers. A clean transformation sums its inputs modulo 101. If any input is negative, the transformation sums the negative inputs. An injected fault forces the output below zero. This rule makes downstream contamination observable to a perfect sign check. It also makes an invalid input unusually consequential.
+
+At the end of a run the most recent available version of each record is its \emph{active version}. A withdrawn version remains in the history. Withdrawing a newer revision can expose an older one. A planned publication that requires an unavailable version cannot substitute another revision. It never runs. This distinction between an active version and a required input matters whenever the simulated agents revise a record.
+
+\subsection{A shared decision time}
+The monitor checks eight publications from the first twenty, using a periodic schedule with a case-specific offset. A validation result takes two publication steps to arrive. We hold all results until clock 21, using zero-based clocks. The simulator admits the publication at that clock before applying the queued decisions in inspection order. All arms therefore share the same history through the decision point, including the work that accumulated while validation was pending.
+
+A positive result always withdraws the inspected version if it is still available. Two switches determine what happens next. Let $a=1$ keep the author available for later work, and let $d=1$ withdraw all available versions that already depend on the inspected version. The latter switch uses the complete graph of version reads. Neither switch sees the injected origin labels. The evaluator uses those labels after execution.
+
+\tabtitle{policies}{The four recovery policies. The final two columns show the fate of the copied total and the independent job in Figure~\ref{mechanism}, assuming no other faults or missing inputs.}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccll@{}}
+\toprule
+Policy & $a$ & $d$ & Author & Copied total & New job\\
+\midrule
+Local & 0 & 0 & Stopped & Available & Skipped\\
+Local + descendants & 0 & 1 & Stopped & Withdrawn & Skipped\\
+Withdraw only & 1 & 0 & Active & Available & Runs\\
+Targeted & 1 & 1 & Active & Withdrawn & Runs\\
+\bottomrule
+\end{tabular*}\par}
+
+\subsection{Two denominators for recovery}
+The plan marks the record keys produced at steps 5, 11, 17, 23, 29 and 35 as required deliverables. Repeated keys count once. For a case with required key set $K$, let $V$ denote the keys with valid active versions. We measure completion as $C=|K\cap V|/|K|$. We count residual invalid versions $R$ across \emph{all} active records, including intermediates outside $K$.
+
+A policy can achieve $C=1$ with $R>0$ when an unused intermediate remains invalid. A policy that suppresses every publication would instead have $R=0$ and $C=0$. We report both endpoints for every case, including fault-free runs. This prevents a reduction in available work from counting as a successful delivery.
+\newpage
+
+\section{Paired experiments}
+\subsection{What the factorial comparison estimates}
+For each scenario, write $Y_{ad}$ for either outcome under the switches in Table~\ref{policies}. We compute the following contrasts within scenario and then average them over the cohort.
+\begin{align}
+ A(C) &= \tfrac12\big[(C_{10}-C_{00})+(C_{11}-C_{01})\big], \label{eq:a}\\
+ D(R) &= R_{11}-R_{10}. \label{eq:d}
+\end{align}
+Equation~\eqref{eq:a} averages the effect of continuation across both withdrawal rules. A positive value means that allowing future work improves completion. Equation~\eqref{eq:d} measures the effect of withdrawing descendants when the author remains active. A negative value means that fewer invalid versions survive. This comparison directly tests what the dependency graph adds to a policy that already preserves availability.
+
+The usual comparison of Targeted with Local changes both switches. Its completion difference can be written as $(C_{10}-C_{00})+(C_{11}-C_{10})$. Changing the switches in the opposite order gives a different decomposition when the switches interact. We therefore report the two paths separately and avoid assigning a unique percentage of the total gain to either mechanism.
+
+\subsection{Cohorts and controls}
+An exploratory replay of 250 previously studied cases motivated the two primary contrasts. The replay estimated a completion effect of $+6.01$ percentage points (pp) and a residual effect of $-0.600$ invalid versions per case. We keep those cases separate from the two subsequent cohorts.
+
+Each subsequent cohort contains 1,500 scenarios in 30 generator seed blocks. A block includes ten cases from each of five families. Nominal cases have no injected fault. Isolated cases place a fault where no later publication reads it. Propagated cases require at least two descendants. Independent cases place faults on separate branches written by different agents. Corrected cases allow an independent revision of the faulty record. These are construction rules. An intervention can still prevent a planned correction.
+
+\lead{Perfect validation (R1).} The validator returns the true sign of each inspected quantity. The protocol and software were public before collection. Each of the four policies ran on every case. The archived results contain 6,000 policy outcomes and exactly eight actual inspections per outcome.
+
+\lead{Noisy validation (R2).} A separate set of 30 blocks uses a false-positive probability of 2\% for valid versions and a false-negative probability of 10\% for invalid versions. A draw keyed by scenario and inspected publication is shared across policies. The local approval record identifies the frozen commit. The resulting 6,000 outcomes again contain eight inspections each. The two cohorts have different cases. Differences between their estimates do not isolate the effect of adding noise.
+
+\subsection{Decision rules}
+Both protocols require the lower bound for $A(C)$ to exceed $+2$ pp and the upper bound for $D(R)$ to fall below $-0.10$ versions per case. Equality fails. Within each cohort, 20,000 bootstrap draws resample the 30 complete blocks with replacement using seed 213. This preserves the family mix and all policy pairings. Each directional bound uses a Bonferroni tail probability of 0.025 for the two endpoints. The corresponding central 95\% intervals appear in Figure~\ref{effects}. All other comparisons are descriptive.
+\newpage
+\section{Availability accounts for most of the completion gain}
+Both cohorts cleared both prespecified margins. With perfect validation, author continuation increased completion by 5.97 pp. The adjusted lower bound was 5.23 pp. With noisy validation the estimate was 6.70 pp and the lower bound was 5.95 pp. When agents remained active, withdrawing descendants reduced the residual count by 0.595 versions per case in R1 and 0.496 in R2. The corresponding upper bounds were $-0.500$ and $-0.410$.
+
+\fig{effects}{Both effects clear their practical margins.}{Points show the paired means from Equations~\eqref{eq:a} and~\eqref{eq:d}. Whiskers show central 95\% seed-block intervals. Vertical dashed lines mark the decision margins. The two panels use different units and opposite directions of improvement.}
+
+\tabtitle{means}{Mean outcomes by policy. Each row covers 1,500 cases per cohort and eight actual inspections per case. Completion is the fraction of required keys with valid active versions. Residuals are counts per case.}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{R1, perfect validation} & \multicolumn{2}{c}{R2, noisy validation}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Policy & Completion & Residuals & Completion & Residuals\\
+\midrule
+Local & 86.83\% & 1.708 & 85.68\% & 1.644\\
+Local + descendants & 87.20\% & 1.247 & 85.13\% & 1.280\\
+Withdraw only & 92.75\% & 1.915 & 92.32\% & 1.909\\
+Targeted & 93.22\% & 1.320 & 91.89\% & 1.413\\
+\bottomrule
+\end{tabular*}\par}
+
+\subsection{Changing one decision at a time}
+In R1, moving directly from Local to Targeted gains 6.40 pp of completion. The first path through Table~\ref{means} keeps the author active without withdrawing descendants. That step alone gains 5.92 pp. Adding descendant withdrawal then gains 0.48 pp. Along the other path, withdrawal first gains 0.37 pp and continuation adds 6.02 pp. Both paths give a similar answer about which decision preserves work.
+
+The result for residuals goes in the opposite direction. With no descendant withdrawal, continuation increases the mean count from 1.708 to 1.915. The same change with withdrawal increases it from 1.247 to 1.320. Continuing the author allows new publications on other branches. Those publications may be useful, or they may carry a fault that no inspection detected.
+
+\subsection{Withdrawal can cost completed work}
+In R2, continuation gains 6.64 pp without descendant withdrawal and 6.76 pp with it. Among active agents, withdrawing descendants lowers completion by 0.44 pp. Across the 1,500 paired cases this change improves completion in 30, leaves it unchanged in 1,419 and lowers it in 51. Thus a policy can meet both primary margins even when one component reduces completion. The primary test for that component concerns residual invalid versions.
+\newpage
+
+\section{How often does an invalid record survive?}
+An average residual count treats five small incidents and a single incident of size five alike. To distinguish them, we also report the fraction of scenarios with any invalid version, $P(R>0)$, and the fraction that finish completely and cleanly, $P(C=1,R=0)$. Both measures are retrospective. Their denominator includes all 1,500 scenarios in each cohort.
+
+\fig{risk}{Stopping the author leaves fewer contaminated cases when descendants are withdrawn.}{Each point is a policy mean. Squares withdraw descendants (D), circles do not. Blue points keep the author active. Higher completion is to the right and lower residual risk is toward the bottom. The axes show the range of interest, with identical scales for the two cohorts.}
+
+\subsection{A lower incident rate can coexist with fewer clean deliveries}
+Consider the two policies that both withdraw descendants. In R1, Local + descendants leaves at least one invalid version in 761 cases. Targeted does so in 773. This difference of 0.80 pp has a paired 95\% interval of 0.20 to 1.33 pp. Yet Targeted finishes all deliverables without any invalid version in 637 cases, compared with 519 for Local + descendants. That difference is 7.87 pp [6.60, 9.13]. These intervals resample complete seed blocks and carry no multiplicity adjustment.
+
+The counts reconcile exactly. There are 739 clean cases under Local + descendants, of which 220 finish only part of the task. Targeted leaves 727 clean cases, of which 90 finish only part of the task. Continuing the agent reduces the count of clean but incomplete cases by 130 while increasing the count of contaminated cases by 12. The remaining difference accounts for the 118 additional complete and clean cases. These totals alone leave individual transitions undetermined.
+
+R2 shows the same ordering. Local + descendants has 776 contaminated cases and 454 complete and clean cases. Targeted has 800 contaminated cases and 586 complete and clean cases. A benchmark that reports only the chance of any residual error favors stopping the agent in both cohorts. A benchmark that requires all work to finish cleanly favors continuation in the same comparison.
+
+\subsection{Severity and individual losses}
+In R1, the chance of at least five invalid versions is 6.67\% under Local + descendants and 7.67\% under Targeted. The cutoff was chosen after inspection. Averaging the largest 75 counts in each arm gives 7.60 and 8.29 invalid versions, respectively. If the boundary cuts through a tie, only the mass required to reach 5\% enters the mean.
+
+Relative to Local, Targeted leaves fewer invalid versions in 237 R1 cases and more in 45. The remaining 1,218 are ties. The largest increase is seven versions. The comparison with Withdraw only is more informative about dependency tracking. With the author active in both arms, withdrawal improves 240 cases and worsens none in R1. Two cases in R2 break that pattern.
+\newpage
+
+\section{When removing a dependency prevents a correction}
+Among the 1,500 R2 pairs with active authors, withdrawing descendants reduces residual counts in 214 cases, leaves them equal in 1,284 and raises them in two. We examined both adverse traces. Each contains a valid publication that triggered a false alert. Its descendants supplied inputs for a scheduled revision on a different branch. The two examples show how losing a correct input can keep an older error active.
+
+\tabtitle{trace}{Selected R2 cases where Targeted left more invalid versions than Withdraw only. Numbers along each path are publication steps. The final step would replace the invalid version in the second column.}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Case & Invalid version & Path from false alert to revision & Residuals\\
+\midrule
+0955 & Step 8 & $7\to10\to16\to22$ & $6\to7$\\
+1361 & Step 11 & $9\to20\to21\to25\to33\to35$ & $0\to1$\\
+\bottomrule
+\end{tabular*}\par}
+
+\lead{Case 0955.} The only alert concerns the valid quantity 98 at step 7. Step 8 introduces a fault into a different record. By the time the alert arrives, steps 10 and 16 have consumed the first branch. Withdraw only leaves step 16 available, so step 22 can publish a clean revision of the record from step 8. Targeted removes step 16 and the revision cannot run. The same six other invalid versions survive under both policies.
+
+\lead{Case 1361.} An inspection correctly flags step 4 and incorrectly flags step 9. A separate injection at step 11 remains undetected. A planned revision at step 35 would replace the invalid record. That revision needs step 33, which in turn needs step 25. Removing the published descendants of step 9 breaks this chain before step 25 can run. The earlier invalid version becomes the only residual error.
+
+The traces distinguish failures of detection from failures of containment. The graph correctly records each dependency. The false alert initiates withdrawal, and the fixed-input rule stops the revision. A system that can recompute a missing input might behave differently. These selected cases establish a possible mechanism. They do not measure its frequency outside the recorded comparison.
+
+\section{An exploratory check with model-generated choices}
+We also tested whether replaying recorded choices captures the effect of an intervention on later decisions. Four roles selected bounded operations in five stages. An intake agent started a task, a second role transformed its output, and a delayed check then evaluated the first publication. Intake could start another task at stage three. A third role finished that task at stage four, and a fourth role used the second publication at stage five. Each final deliverable earned half of the completion score.
+
+The two local Qwen2.5 builds (0.5B and 1.5B) each ran two Python tasks and two CSV tasks three times. All 24 uninterrupted traces used one actual inspection and produced 17 alerts in total. The four policies first replayed each trace. For the first task in each environment we also requested new decisions after intervention, holding the first two decisions fixed. The model saw available publication numbers and a sample of its current input. A separate reference implementation scored exact output states.
+
+Of 90 paired downstream choices, 12 changed. Two of the 48 paired policy outcomes changed completion, one in each direction. Both occurred under Withdraw only. The panel contains too few distinct tasks to rank policies. It does show why a replay with fixed choices and a fresh continuation answer different questions.
+\newpage
+\section{Related work}
+\lead{Attribution.} Who\&When asks which agent and step caused a task to fail under a corrective intervention~\cite{zhang}. The MAST taxonomy separates system design, inter-agent misalignment and verification failures~\cite{cemri}. Our inventory families describe how faults enter a plan. They provide no behavioral diagnosis of the author. A monitor can act on a faulty copy even when it has no evidence about the first author who introduced the error.
+
+\lead{Recovery.} AgentGit supports restoring a workflow state and exploring alternative branches~\cite{li}. Conformal agent error attribution identifies sets of steps to guide rollback~\cite{feng}. Dittany tracks dependencies among required contributions and repairs unmet conditions while preserving validated work~\cite{sun}. Our comparison fixes the observations and forbids retries. This isolates what stopping the author and withdrawing existing versions do before a system spends any additional compute on repair. These systems use different tasks, feedback and opportunities for further action. Their task scores cannot serve as equal-inspection baselines here.
+
+\lead{Evaluation.} AgentDojo evaluates task utility and environment properties separately~\cite{dojo}. The distinction motivates measuring the state of undelivered intermediates as well as final outputs. Repeated trials in $\tau$-bench test reliability on the same task~\cite{yao}. Our four policy branches reuse their prefix and cannot count as independent repetitions. We therefore report the number of tasks, trials and actual inspections separately.
+
+\section{Limits and implications}
+\lead{The workload determines the opportunity for recovery.} In the perfect-validator cohort, continuation gains 10.41 pp in the propagated family and 1.44 pp in the isolated family. It has no effect in nominal cases because there are no alerts. As in studies of benchmark selection~\cite{lottery}, a different mixture of tasks changes the quantity being estimated. Resampling the five families instead of the 30 seeds gives an exploratory lower completion bound of 2.10 pp, only 0.10 pp above the margin. These five families cannot represent the range of deployed workflows.
+
+\lead{The simulator couples provenance to validity.} Every negative input contaminates its consumer. Real transformations can ignore a field, discard a faulty row or repair the value. Dependency tracking can then overstate the work that needs withdrawal. In the CSV pilot, sorting by units after an incorrect initial sort restored the expected table in one trial. An invalid ancestor need not imply an invalid deliverable in that environment.
+
+\lead{Inspection cost is only one part of cost.} A shared delay keeps inspection counts identical. It also lets a copy travel before the monitor acts. An immediate response could prevent that copy and change which later inspections remain possible. We did not price graph maintenance, staff time, recomputation or delays to users. The results apply to the stated inspection budget and timing.
+
+\section{Conclusion}
+When evaluating a recovery policy, first compare it with a policy that keeps the same agents available. In our simulator this comparison reveals what dependency tracking contributes. It removes residual invalid versions, while most of the additional completed work comes from allowing agents to continue. Report the fraction of cases with an error alongside the fraction that finish cleanly. The same two policies can reverse order under these two criteria.
+\newpage
+
+\section*{Reproduction and evidence}
+The \repo{}{AgentLineage repository} contains the simulator, protocols and analysis scripts. The original exploratory comparison reuses 250 cases. The primary evidence comes from two disjoint cohorts. Table~\ref{bounds} gives the estimates and the decision bounds at the precision used for reporting. All decisions use unrounded values.
+
+\tabtitle{bounds}{Primary comparisons. Bounds are one-sided with a 0.025 tail per endpoint. The continuation effect is in percentage points. The withdrawal effect counts invalid active versions per scenario.}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrl@{}}
+\toprule
+Cohort & Endpoint & Estimate & Bound & Criterion\\
+\midrule
+R1 & Continuation & $+5.97$ & $+5.23$ & Lower $>+2.00$\\
+R2 & Continuation & $+6.70$ & $+5.95$ & Lower $>+2.00$\\
+R1 & Withdrawal & $-0.595$ & $-0.500$ & Upper $<-0.100$\\
+R2 & Withdrawal & $-0.496$ & $-0.410$ & Upper $<-0.100$\\
+\bottomrule
+\end{tabular*}\par}
+
+\lead{R1.} The \repo{blob/a615a5e7c100babfad0e50d00b30ee42e128bc54/docs/preregistration-factorial.md}{public protocol} preceded the \repo{tree/712f785b21e1aee9e6c381eb413b4471b564d6de/results/factorial-preregistered}{results commit}. The publication receipt records the protocol hash and observation time. Bootstrap draws sample 30 blocks each. The bounds use the sorted draws at indices $\operatorname{round}(19999p)$ for $p=0.025$ and $0.975$, starting at index zero.
+
+\lead{R2.} The \repo{blob/9bfbf8abfcfbc0bc791febebb4f6da3cf278e731/docs/preregistration-factorial-r2.md}{noisy-validator specification} records its original pending status. The accompanying local archive contains the later approval record, runtime metadata and outcomes. Its approval timestamp is local evidence. The R2 analysis uses the same margins and resampling rule. The two trace explanations in Table~\ref{trace} are retrospective.
+
+\lead{Model panel.} Two local instruction-tuned builds used CPU inference at temperature 0.7 with separate request seeds per stage and trial. The runs used 120 initial and 90 continuation calls. The archive records the model digests, seed schedule and publication histories. This paper uses only the completed small panel. The separate operation-order study has a different design and contributes no observations to the primary estimates.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2.5pt}\setlength{\parskip}{0pt}
+\bibitem{zhang} S. Zhang et al. Which agent causes task failures and when? On automated failure attribution of LLM multi-agent systems. \arxiv{2505.00212v3}, 2025.
+\bibitem{cemri} M. Cemri et al. Why do multi-agent LLM systems fail? \arxiv{2503.13657v3}, 2025.
+\bibitem{li} Y. Li et al. AgentGit: A version control framework for reliable and scalable LLM-powered multi-agent systems. \arxiv{2511.00628v1}, 2025.
+\bibitem{feng} N. Feng, Y. Sui, S. Hou, G. Wu, and J. C. Cresswell. Conformal agent error attribution. \arxiv{2605.06788v1}, 2026.
+\bibitem{sun} H. Sun et al. Dittany: Contribution-guided repair framework for MAS applications. \arxiv{2610.42144v1}, 2026.
+\bibitem{dojo} E. Debenedetti et al. AgentDojo: A dynamic environment to evaluate prompt injection attacks and defenses for LLM agents. \arxiv{2406.13352v3}, 2024.
+\bibitem{yao} S. Yao, N. Shinn, P. Razavi, and K. Narasimhan. $\tau$-bench: A benchmark for tool-agent-user interaction in real-world domains. \arxiv{2406.12045v1}, 2024.
+\bibitem{lottery} M. Dehghani et al. The benchmark lottery. \arxiv{2107.07002v1}, 2021.
+\end{thebibliography}
+\endgroup
+\end{document}

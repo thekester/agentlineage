@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · v0.4 studies
+
+- Added an audit of archived CSV choices and eight paired catalog and schema presentations with isolated and interactive decisions.
+- Reanalyzed the published perfect-validator replication for residual risk, joint safe completion, paired regressions and the completion versus risk frontier.
+- Added five-publication Python and CSV workflows, four-policy replay, interactive continuations and offline journal verification. The local model panels and retrospective analyses are exploratory.
+
 ## v0.3.0 — 2026-12-27
 
 - Factorial recovery isolates agent continuation and descendant withdrawal, verifies parity with the legacy policies, and exports seed-block intervals, family results and complete degradation traces.

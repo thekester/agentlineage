@@ -1,5 +1,13 @@
 # Limitations
 
+## Exploratory follow-up
+
+- The residual risk endpoints and severity cutoff were chosen after inspecting the published replication. The bootstrap retains the 30 original seed blocks. Its intervals describe variation within that generator. The frontier compares four policy averages and does not establish a universally optimal policy.
+- In the order experiment, the archived choices cannot separate action names from presentation. The four-task integration panel cannot cover all 17 correct positions per stage. Differences between G and H include tokenization and label length. Temperature zero can still produce different responses on identical inputs. The first-displayed control is deterministic.
+- The new recovery tasks use a single delayed check, four roles backed by the same model and two overlapping branches of bounded operations. A lower residual count can result from suppressing work. The interactive subset shares a prefix and request seeds with replay. Count trials within a task as repeated measurements. Any mode difference can include inference variability.
+
+## Earlier studies
+
 - The reference simulator encodes fault inheritance as a sign check. The ideal validator directly observes that sign, and the validated attribution rule searches already flagged ancestors. The observed-origin oracle estimates the ceiling only for methods that require an observed origin.
 - The first emitted alert contains no earlier flagged ancestor, so validated provenance structurally falls back to the same prediction as last writer. At a multi-origin merge a previously flagged intermediate can outrank a visible true origin. Equality with the oracle on the reference run is empirical.
 - The single-fault topology sweep conditions the propagated treatment on at least two descendants. Every shape has ten seeded replicates per setting in the audit. Graph rules, fault selection and seed variation determine the reported ranking.

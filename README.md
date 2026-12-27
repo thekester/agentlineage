@@ -4,6 +4,14 @@ AgentLineage is a synthetic benchmark for attributing and containing validation 
 
 [Scientific revision](results/scientific-revision/REPORT.md) · [Factorial recovery](results/factorial-recovery/REPORT.md) · [Attribution baselines](results/attribution-baselines/REPORT.md) · [Preregistered replication](results/factorial-preregistered/REPORT.md) · [Claims and evidence](CLAIMS.md)
 
+## Exploratory studies for v0.4
+
+At eight inspections per case, targeted recovery completed 93.22% of deliverables and left at least one invalid artifact in 51.53% of scenarios. Stopping the alerted author and withdrawing descendants gave 87.20% completion and 50.73% residual risk. These are new descriptive endpoints on the published 1,500 scenarios. [Pareto plot and paired estimates](results/residual-risk/REPORT.md)
+
+The CSV pilot also showed concentrated choices. Qwen2.5 0.5B selected the first listed operation 93 times in 100 decisions. The new experiments vary prompt and schema order independently and apply recovery policies to actual model choices. [Model diagnostics](docs/model-panel-results.md) · [Study designs and reproduction commands](docs/exploratory-workflows.md)
+
+In the four-task panel, reversing the displayed catalog changed all eight isolated 0.5B choices. Only three stayed in the first slot. The [one-page supplement](paper/position-supplement.pdf) explains the paired check. The [reading guide](docs/reading-guide.md) maps 22 papers to the research questions and identifies which apply to training studies.
+
 ## Run locally
 
 The Python benchmark runs offline with Python 3.11 or newer and the standard library.
@@ -50,7 +58,7 @@ The [workflow oracle and replay audit](docs/workflow-oracle-and-replay.md) separ
 
 The [historical sensitivity analysis](results/statistical-rigor/REPORT.md) compares scenario, seed and family bootstrap intervals. The [factorial preregistration](docs/preregistration-factorial.md) fixes the two primary margins and the 30-seed replication design. The [prospective report](results/factorial-preregistered/REPORT.md) records the first public GitHub commit, timestamp evidence and the separately published results. The [replication sensitivity analysis](results/statistical-rigor-replication/REPORT.md) compares the decision bounds under alternative resampling units.
 
-The [noisy-validator replication protocol](docs/preregistration-factorial-r2.md) reserves a separate cohort and awaits the study owner's explicit freeze and commit.
+The [noisy-validator replication](results/factorial-replication-r2/REPORT.md) passed both prespecified thresholds on 1,500 scenarios with exact provenance. Continuation added 6.70 completion points and descendant withdrawal reduced residual invalid versions by 0.496 per case while agents continued. [Frozen design](docs/preregistration-factorial-r2.md)
 
 ## Reproduce the follow-up audit
 

@@ -1,0 +1,56 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,xcolor}
+\definecolor{ink}{HTML}{15334A}
+\definecolor{teal}{HTML}{006862}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Does the model follow the first option?},pdfauthor={AgentLineage}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries\color{ink}#1\par}}
+\begin{document}
+{\color{teal}\sffamily\bfseries AGENTLINEAGE\hfill EXPLORATORY SUPPLEMENT\quad / \quad DECEMBER 2026}
+\par{\color{teal}\hrule height 1pt}
+\vspace{12pt}
+{\Huge\bfseries\color{ink}Does the model follow the first option?\par}
+\vspace{5pt}
+{\large Qwen2.5 0.5B changed all eight isolated choices when we reversed the prompt catalog. Only three of those choices followed the new first option.\par}
+
+\topic{A frequent action has two possible explanations}
+In the archived 50-task CSV pilot, the first item in both the prompt and the JSON schema was
+\texttt{normalize\_code}. The smaller model selected it in 93 of 100 decisions. Only three requests called for that operation. The original order confounds preference for a name with preference for a location.
+
+\topic{Follow the operation and its former slot separately}
+We revisited four tasks with two stages each. Each isolated decision received the same reference input across presentations. We held the schema fixed and reversed the 17 operations in the prompt. Following the logic of paired order swaps in model evaluation~\cite{wang2023evaluators}, we compared decoded actions on the same request. The original choice moved in all eight pairs for each selector.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\textbf{Selector} & \textbf{Same operation} & \textbf{Same slot, new operation} & \textbf{Neither}\\
+\midrule
+Always first & 0 & 8 & 0\\
+\textbf{Qwen2.5 0.5B} & \textbf{0} & \textbf{3} & \textbf{5}\\
+Qwen2.5 1.5B & 5 & 0 & 3\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The smaller model initially chose the first operation eight times. After reversal it chose
+\texttt{reset\_refund\_units} three times and a sorting operation five times. Its action accuracy rose from 0/8 to 4/8. Reversing only the schema enum changed no isolated choice for either model.
+
+\topic{What these comparisons can tell us}
+\textbf{Location.} Work on long contexts moves relevant evidence within an input~\cite{liu2023middle}. In our short catalog, the requested slot and the selected slot answer different questions. Eight targets cannot cover 17 positions. Five requests involve just two sorting operations.
+
+\textbf{Names.} With both shuffled orders fixed, replacing operation names with opaque codes changed 6/8 choices for 0.5B and 0/8 for 1.5B. The logs contain selected actions. The class scores needed for contextual calibration~\cite{zhao2021calibrate} are unavailable.
+
+\textbf{Repeatability.} Each model repeated its stage-one choice in 32/32 matched calls across isolated and interactive runs. These are four recurring tasks under eight presentations. Runtime variation and generalization to other tasks remain open.
+
+\medskip
+{\small\color{teal}\textbf{Reproduction}\quad Run \texttt{experiments.position\_diagnostics} on \texttt{results/position-panel}.\\
+The repository protocol in \texttt{docs/exploratory-workflows.md} gives the complete command.\par}
+\renewcommand{\refname}{\large\color{ink}References}
+\bibliographystyle{abbrv}
+{\footnotesize\bibliography{references}}
+\end{document}

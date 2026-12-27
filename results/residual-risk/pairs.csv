@@ -1,0 +1,13 @@
+policy,reference,fewer_invalid,equal_invalid,more_invalid,worst_case_regret,dominates,dominated,tie,tradeoff
+local,local_with_descendants,0,1255,245,10,0,245,1255,0
+local,withdraw_only,139,1318,43,2,54,242,1119,85
+local,targeted,45,1218,237,10,22,368,1087,23
+local_with_descendants,local,245,1255,0,0,245,0,1255,0
+local_with_descendants,withdraw_only,266,1223,11,2,102,148,1086,164
+local_with_descendants,targeted,67,1404,29,2,26,293,1140,41
+withdraw_only,local,43,1318,139,10,242,54,1119,85
+withdraw_only,local_with_descendants,11,1223,266,15,148,102,1086,164
+withdraw_only,targeted,0,1260,240,15,0,240,1260,0
+targeted,local,237,1218,45,7,368,22,1087,23
+targeted,local_with_descendants,29,1404,67,7,293,26,1140,41
+targeted,withdraw_only,240,1260,0,0,240,0,1260,0
